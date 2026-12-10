@@ -1,0 +1,259 @@
+{
+  "uid": "reczz28jocfoJUsl",
+  "title": "manifest 重启一致性工单验收（6 幽灵 / 2 缺失 / 半记录尾 / 1.2% 读失败）",
+  "generated_at": "2026-12-10T20:37:42.66701196Z",
+  "elapsed_ms": 99.001,
+  "go_version": "go1.26.8",
+  "os": "linux",
+  "arch": "amd64",
+  "cpus": 16,
+  "config": {
+    "Rounds": 10,
+    "LegacyRounds": 5,
+    "ReadTotal": 10000,
+    "Root": "",
+    "KeepRoot": false
+  },
+  "root": "/tmp/manifestcheck-131622557",
+  "seed": {
+    "keep_files": 26,
+    "ghost_files": 6,
+    "live_files": 2,
+    "disk_files": 28,
+    "journal_prefix_records": 32,
+    "half_tail_bytes": 21
+  },
+  "legacy": {
+    "rounds": 5,
+    "list_files": 32,
+    "disk_files": 28,
+    "extra_ghosts": [
+      "del-00",
+      "del-01",
+      "del-02",
+      "del-03",
+      "del-04",
+      "del-05"
+    ],
+    "missing_live": [
+      "live-00",
+      "live-01"
+    ],
+    "read_total": 10000,
+    "read_failed": 120,
+    "read_mismatch": 0,
+    "failure_rate": 0.012,
+    "round_hashes": [
+      "f4caeae352f58d7b6d55f1bd74fe932a0d4cd6b80614697e0c17e378e90be34f",
+      "f4caeae352f58d7b6d55f1bd74fe932a0d4cd6b80614697e0c17e378e90be34f",
+      "f4caeae352f58d7b6d55f1bd74fe932a0d4cd6b80614697e0c17e378e90be34f",
+      "f4caeae352f58d7b6d55f1bd74fe932a0d4cd6b80614697e0c17e378e90be34f",
+      "f4caeae352f58d7b6d55f1bd74fe932a0d4cd6b80614697e0c17e378e90be34f"
+    ],
+    "parse_ms": [
+      0.017,
+      0.01,
+      0.009,
+      0.008,
+      0.008
+    ]
+  },
+  "fixed": {
+    "torn_recovered": true,
+    "torn_reason": "short-payload",
+    "torn_bytes": 21,
+    "truncated_to": 1338,
+    "replayed": 32,
+    "prefix_state_files": 32,
+    "first_recovery_no_reconcile_ms": 0.056,
+    "adopted": [
+      "live-00",
+      "live-01"
+    ],
+    "evicted": [
+      "del-00",
+      "del-01",
+      "del-02",
+      "del-03",
+      "del-04",
+      "del-05"
+    ],
+    "healing_edits": 8,
+    "journal_records_after": 40,
+    "healed_startup_ms": 0.078,
+    "list_exact_with_disk": true,
+    "read_total": 10000,
+    "read_failed": 0,
+    "read_mismatch": 0,
+    "full_checked": 28,
+    "full_mismatch": 0,
+    "ghost_probe_not_found": 6,
+    "usage": {
+      "manifest_files": 28,
+      "disk_files": 28,
+      "manifest_bytes": 61197,
+      "disk_bytes": 61197,
+      "drift_bytes": 0,
+      "max_file_bytes": 6144,
+      "drift_file_equiv": 0
+    },
+    "canonical_hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+    "max_startup_ms": 0.112
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "startup_ms": 0.047,
+      "hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+      "torn_tail": false,
+      "adopted": 0,
+      "evicted": 0,
+      "healing_edits": 0
+    },
+    {
+      "round": 2,
+      "startup_ms": 0.112,
+      "hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+      "torn_tail": false,
+      "adopted": 0,
+      "evicted": 0,
+      "healing_edits": 0
+    },
+    {
+      "round": 3,
+      "startup_ms": 0.06,
+      "hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+      "torn_tail": false,
+      "adopted": 0,
+      "evicted": 0,
+      "healing_edits": 0
+    },
+    {
+      "round": 4,
+      "startup_ms": 0.035,
+      "hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+      "torn_tail": false,
+      "adopted": 0,
+      "evicted": 0,
+      "healing_edits": 0
+    },
+    {
+      "round": 5,
+      "startup_ms": 0.035,
+      "hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+      "torn_tail": false,
+      "adopted": 0,
+      "evicted": 0,
+      "healing_edits": 0
+    },
+    {
+      "round": 6,
+      "startup_ms": 0.038,
+      "hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+      "torn_tail": false,
+      "adopted": 0,
+      "evicted": 0,
+      "healing_edits": 0
+    },
+    {
+      "round": 7,
+      "startup_ms": 0.036,
+      "hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+      "torn_tail": false,
+      "adopted": 0,
+      "evicted": 0,
+      "healing_edits": 0
+    },
+    {
+      "round": 8,
+      "startup_ms": 0.034,
+      "hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+      "torn_tail": false,
+      "adopted": 0,
+      "evicted": 0,
+      "healing_edits": 0
+    },
+    {
+      "round": 9,
+      "startup_ms": 0.034,
+      "hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+      "torn_tail": false,
+      "adopted": 0,
+      "evicted": 0,
+      "healing_edits": 0
+    },
+    {
+      "round": 10,
+      "startup_ms": 0.041,
+      "hash": "ff021543ba59401e4f1c33eb2a446140de27b6dd1351bb65aee3898378368c9a",
+      "torn_tail": false,
+      "adopted": 0,
+      "evicted": 0,
+      "healing_edits": 0
+    }
+  ],
+  "gates": [
+    {
+      "name": "G1 旧路径复现工单偏差（+6 已删除 / -2 在用）",
+      "pass": true,
+      "actual": "多出=6 [del-00 del-01 del-02 del-03 del-04 del-05]；缺失=2 [live-00 live-01]",
+      "threshold": "多出=6 [del-00..05]；缺失=2 [live-00..01]"
+    },
+    {
+      "name": "G2 旧路径读失败率=1.2%",
+      "pass": true,
+      "actual": "120/10000 = 1.2000%（内容错误 0）",
+      "threshold": "120/10000 = 1.2000%"
+    },
+    {
+      "name": "G3 旧路径重启偏差可复现（多轮哈希一致）",
+      "pass": true,
+      "actual": "5/5 轮哈希一致：f4caeae352f5…",
+      "threshold": "5 轮全部相同"
+    },
+    {
+      "name": "G4 尾部半记录截断并恢复到上一一致状态",
+      "pass": true,
+      "actual": "原因=short-payload；丢弃尾部 21 B；重放 32 条；前缀状态 32 文件；截断点=1338",
+      "threshold": "short-payload；重放 32 条；前缀 32 文件；半帧被截断"
+    },
+    {
+      "name": "G5 磁盘对账：补登 2 个在用、剔除 6 个幽灵",
+      "pass": true,
+      "actual": "补登=[live-00 live-01]；剔除=[del-00 del-01 del-02 del-03 del-04 del-05]；补偿编辑=8；日志总记录=40",
+      "threshold": "Adopted=[live-00 live-01]；Evicted=[del-00..05]；8 条补偿；40 条记录"
+    },
+    {
+      "name": "G6 重启后文件列表与磁盘内容一致",
+      "pass": true,
+      "actual": "ListExact=true；清单=28 文件；磁盘=28 文件",
+      "threshold": "名字与大小逐文件一致（28/28）"
+    },
+    {
+      "name": "G7 修复后读失败率为 0",
+      "pass": true,
+      "actual": "负载 10000 次：失败=0，内容不一致=0；全量校验 28/28；幽灵探针正确 NotFound=6/6",
+      "threshold": "失败=0；内容错误=0；28 文件全量一致；6 幽灵明确 NotFound"
+    },
+    {
+      "name": "G8 磁盘占用偏差 ≤ 1 个文件",
+      "pass": true,
+      "actual": "清单字节=61197；磁盘字节=61197；偏差=0 B（0.0000 个最大文件当量）",
+      "threshold": "|Δ| ≤ 1 × maxFileBytes（本次精确为 0）"
+    },
+    {
+      "name": "G9 启动耗时 ≤ 4 秒",
+      "pass": true,
+      "actual": "各次打开最大 0.112 ms（阶段A 0.056 ms / 修复打开 0.078 ms / 10 轮重启）",
+      "threshold": "max ≤ 4000 ms"
+    },
+    {
+      "name": "G10 多次重启列表不漂移（哈希恒定、无新补偿）",
+      "pass": true,
+      "actual": "10 轮哈希均为 ff021543ba59…；仍见半记录的轮数=0；产生补偿编辑的轮数=0",
+      "threshold": "10 轮与首轮哈希完全相同，半记录/补偿均为 0",
+      "detail": "前缀恢复哈希 f4caeae352f5"
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,56 @@
+{
+  "budget_ns_record": 25000,
+  "note": "管线默认 PolicyAuto：LZ4 快速探测，收益不足 5% 的高熵块直通 None；Pick 用于离线 codec 校准。",
+  "pick_codec": "flate-speed",
+  "pick_index": 2,
+  "pick_ok": true,
+  "raw_block_bytes": 4320,
+  "records_per_block": 24,
+  "results": [
+    {
+      "name": "none",
+      "codec_id": 0,
+      "raw_bytes": 4320,
+      "encoded_bytes": 4320,
+      "ratio_x": 1,
+      "block_ns_per_op": 1281,
+      "record_ns_equiv": 53
+    },
+    {
+      "name": "lz4",
+      "codec_id": 2,
+      "raw_bytes": 4320,
+      "encoded_bytes": 1665,
+      "ratio_x": 2.5945945945945947,
+      "block_ns_per_op": 4789,
+      "record_ns_equiv": 199
+    },
+    {
+      "name": "flate-speed",
+      "codec_id": 1,
+      "raw_bytes": 4320,
+      "encoded_bytes": 1616,
+      "ratio_x": 2.6732673267326734,
+      "block_ns_per_op": 38031,
+      "record_ns_equiv": 1584
+    }
+  ],
+  "samples": [
+    {
+      "Raw": 4320,
+      "After": 4320,
+      "Nanoseconds": 53
+    },
+    {
+      "Raw": 4320,
+      "After": 1665,
+      "Nanoseconds": 199
+    },
+    {
+      "Raw": 4320,
+      "After": 1616,
+      "Nanoseconds": 1584
+    }
+  ],
+  "uid": "reczz28juXWUa7wZ"
+}

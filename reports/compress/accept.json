@@ -1,0 +1,201 @@
+{
+  "scenario": "accept-sla",
+  "uid": "reczz28juXWUa7wZ",
+  "started_at": "2026-12-11T04:20:57+08:00",
+  "host": {
+    "go_version": "go1.26.8",
+    "cpus": 16,
+    "mem_total_mb": 7837,
+    "mem_available_mb_at_start": 2701
+  },
+  "config": {
+    "block_target": 4096,
+    "concur_per_writer": 5000,
+    "concur_writers": 16,
+    "disk_gate_x": 2,
+    "latency_gate_us": 25,
+    "mem_limit_mb": 448,
+    "occupancy_gate": 0.6,
+    "policy": "auto-lz4-probe-raw-fallback",
+    "ratio_gate_x": 1.8,
+    "records": 300000,
+    "rss_gate_mb": 512,
+    "shards": 8,
+    "value_size": 160
+  },
+  "checks": [
+    {
+      "name": "write_p99_latency_us",
+      "requirement": "压缩开启后单条写入的前台处理耗时 ≤ 25μs（题面终值；压缩已移到后台块级 worker）",
+      "threshold": "p99 \u003c= 25 us",
+      "measured": 1.745,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "前台 Write 样本 300000：avg=0.249 p50=0.091 p95=0.506 p999=15.470 max=308.79（不含后台块压缩等待）"
+    },
+    {
+      "name": "write_avg_latency_us",
+      "requirement": "单条前台平均处理耗时留余量（工程自加严门）",
+      "threshold": "avg \u003c= 10 us",
+      "measured": 0.249,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "前台只做分帧拷贝、分片锁与队列入队"
+    },
+    {
+      "name": "compress_per_record_ns",
+      "requirement": "摊到每条记录的压缩处理成本 ≤ 25μs（旧逐条 gzip 为 58μs 量级）",
+      "threshold": "SealNs/records \u003c= 25000 ns",
+      "measured": 509.42867666666666,
+      "unit": "ns",
+      "pass": true,
+      "hard": true,
+      "detail": "块密封总墙钟 152828603ns / 300000 条；4 个 worker 并行"
+    },
+    {
+      "name": "compress_stage_occupancy",
+      "requirement": "压缩处理占用 ≤ 60%（题面终值；修复前单条同步路径 92%）",
+      "threshold": "SealNs/(elapsed*workers) \u003c= 0.60",
+      "measured": 0.14982944424056116,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "按 4 条压缩 worker 车道归一；密封累计 152.8ms / 前台运行 255.0ms；整进程 CPU=1.86 核（16 核机器）"
+    },
+    {
+      "name": "compression_ratio",
+      "requirement": "压缩率不低于 1.8 倍（原始逻辑字节/压缩线帧字节，题面口径）",
+      "threshold": "ratio \u003e= 1.8 x",
+      "measured": 2.3624859212321554,
+      "unit": "x",
+      "pass": true,
+      "hard": true,
+      "detail": "logical=51600000 compressedFrames=21841400（按文件口径 2.357x）；LZ4 块=13048 直通=0"
+    },
+    {
+      "name": "disk_usage_vs_logical",
+      "requirement": "磁盘占用不超过原始逻辑数据的 2 倍（题面终值）",
+      "threshold": "fileBytes/logical \u003c= 2.0",
+      "measured": 0.42429457364341083,
+      "unit": "x",
+      "pass": true,
+      "hard": true,
+      "detail": "容器文件=21893600B / 逻辑=51600000B（0.424x）"
+    },
+    {
+      "name": "disk_off_over_compressed",
+      "requirement": "关闭压缩相对块压缩的磁盘倍数（复现题面“关掉压缩涨约 3 倍”的对照）",
+      "threshold": "诊断项，期望 \u003e= 1.8",
+      "measured": 2.478394051229583,
+      "unit": "x",
+      "pass": true,
+      "hard": false,
+      "detail": "accept-off.dat=54260968B vs accept-on.dat=21893600B"
+    },
+    {
+      "name": "read_consistency_mismatches",
+      "requirement": "压缩落盘后全量回读，键值与写入逐字节一致",
+      "threshold": "mismatch = 0",
+      "measured": 0,
+      "unit": "count",
+      "pass": true,
+      "hard": true,
+      "detail": "扫描 300000 条记录 / 13048 块；内容不一致=0 校验和坏包=0"
+    },
+    {
+      "name": "concur_writes_counter_exact",
+      "requirement": "并发写入时写入计数精确（16 写者 × %d）",
+      "threshold": "Writes == %d",
+      "measured": 80000,
+      "unit": "count",
+      "pass": true,
+      "hard": true,
+      "detail": "期望 80000，原子计数=80000"
+    },
+    {
+      "name": "concur_logical_bytes_counter_exact",
+      "requirement": "并发写入时逻辑字节记账精确",
+      "threshold": "LogicalBytes == sum(key+value)",
+      "measured": 13840000,
+      "unit": "bytes",
+      "pass": true,
+      "hard": true,
+      "detail": "记账=13840000 独立累加=13840000"
+    },
+    {
+      "name": "concur_compressed_bytes_counter_exact",
+      "requirement": "并发写入时压缩字节记账等于实际帧长之和",
+      "threshold": "CompressedBytes == sum(frame len)",
+      "measured": 7065671,
+      "unit": "bytes",
+      "pass": true,
+      "hard": true,
+      "detail": "原子记账=7065671 遍历帧求和=7065671"
+    },
+    {
+      "name": "concur_errors_zero",
+      "requirement": "并发写入/密封无错误",
+      "threshold": "Errors = 0",
+      "measured": 0,
+      "unit": "count",
+      "pass": true,
+      "hard": true,
+      "detail": "pipeline 原子错误计数=0"
+    },
+    {
+      "name": "concur_read_packets_consistent",
+      "requirement": "并发读写期间读者解码的每个块/记录都完整一致",
+      "threshold": "badPackets = 0 且最终扫描 mismatch = 0",
+      "measured": 0,
+      "unit": "count",
+      "pass": true,
+      "hard": true,
+      "detail": "并发读者校验记录包=258984 坏包=0；收尾全扫=80000 条 不一致=0"
+    },
+    {
+      "name": "peak_rss_mb",
+      "requirement": "验收进程常驻/峰值内存不超过 512MB",
+      "threshold": "Maxrss \u003c= 512 MB",
+      "measured": 25.9296875,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "rusage Maxrss=25.9MB；HeapAlloc=0.4MB；软上限=448MB"
+    }
+  ],
+  "pass": true,
+  "extra": {
+    "blocks": 13048,
+    "codec_lz4_blocks": 13048,
+    "codec_none_blocks": 0,
+    "compress_workers": 4,
+    "compressed_bytes": 21841400,
+    "concur_final_records": 80000,
+    "concur_validated_reads": 258984,
+    "cpu_cores_process": 1.8569906253867146,
+    "disk_per_logical": 0.42429457364341083,
+    "fallback_raw_blocks": 0,
+    "heap_alloc_mb": 0.43264007568359375,
+    "latency": {
+      "avg_us": 0.249,
+      "max_us": 308.787,
+      "p50_us": 0.091,
+      "p95_us": 0.506,
+      "p999_us": 15.47,
+      "p99_us": 1.745
+    },
+    "logical_bytes": 51600000,
+    "occupancy": 0.14982944424056116,
+    "off_file_bytes": 54260968,
+    "off_over_on": 2.478394051229583,
+    "on_file_bytes": 21893600,
+    "peak_rss_mb": 25.9296875,
+    "ratio_file": 2.356853144297877,
+    "ratio_wire": 2.3624859212321554,
+    "read_blocks": 13048,
+    "read_records": 300000,
+    "seal_ns_per_record": 509.42867666666666
+  }
+}

@@ -1,0 +1,5 @@
+calibrate none        raw= 4320 enc= 4320 ratio=1.00x block=  1281ns recordEquiv=   53ns
+calibrate lz4         raw= 4320 enc= 1665 ratio=2.59x block=  4789ns recordEquiv=  199ns
+calibrate flate-speed raw= 4320 enc= 1616 ratio=2.67x block= 38031ns recordEquiv= 1584ns
+calibrate: Pick(budget=25000ns/record) -> idx=2 ok=true codec=flate-speed
+calibrate 报告已写入 /home/ys/feedback/uidreczz28juXWUa7wZ/reports/compress/calibrate.json

@@ -3,9 +3,9 @@ package lockfault
 
 // Lock 是一条锁记录。
 type Lock struct {
-	Owner    string
+	Owner     string
 	Heartbeat int
-	Seq      int
+	Seq       int
 }
 
 // Expire 把心跳置零，模拟持有者失联。

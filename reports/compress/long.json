@@ -1,0 +1,444 @@
+{
+  "scenario": "long-incompressible-boundary",
+  "uid": "reczz28juXWUa7wZ",
+  "started_at": "2026-12-11T04:20:58+08:00",
+  "host": {
+    "go_version": "go1.26.8",
+    "cpus": 16,
+    "mem_total_mb": 7837,
+    "mem_available_mb_at_start": 2667
+  },
+  "config": {
+    "compress_workers": 4,
+    "occup_gate": 0.6,
+    "p99_gate_us": 25,
+    "policy": "auto-lz4-probe-raw-fallback",
+    "rate_mibps": 24,
+    "rss_drift": 0.15,
+    "rss_gate_mb": 512,
+    "seconds": 40,
+    "value_bytes": 512,
+    "window_sec": 5,
+    "workload": "100% splitmix high-entropy records (kind=random)",
+    "writers": 2
+  },
+  "checks": [
+    {
+      "name": "window_00_p99_latency",
+      "requirement": "高熵边界每窗口单条 p99 ≤ 25μs",
+      "threshold": "p99 \u003c= 25 us",
+      "measured": 14.546,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "writes=12127 avg=1.51us max=266.7us"
+    },
+    {
+      "name": "window_00_occupancy",
+      "requirement": "高熵边界每窗口压缩占用 ≤ 60%",
+      "threshold": "occ \u003c= 0.60",
+      "measured": 0.0013290381761736458,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "seal=26585524ns / wall=5000ms"
+    },
+    {
+      "name": "window_00_rss",
+      "requirement": "每窗口当前 RSS ≤ 512MB",
+      "threshold": "rss \u003c= 512 MB",
+      "measured": 8.359375,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "窗口采样 VmRSS=8.4MB"
+    },
+    {
+      "name": "window_01_p99_latency",
+      "requirement": "高熵边界每窗口单条 p99 ≤ 25μs",
+      "threshold": "p99 \u003c= 25 us",
+      "measured": 14.619,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "writes=11750 avg=1.72us max=797.7us"
+    },
+    {
+      "name": "window_01_occupancy",
+      "requirement": "高熵边界每窗口压缩占用 ≤ 60%",
+      "threshold": "occ \u003c= 0.60",
+      "measured": 0.0014342795173332326,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "seal=28693587ns / wall=5001ms"
+    },
+    {
+      "name": "window_01_rss",
+      "requirement": "每窗口当前 RSS ≤ 512MB",
+      "threshold": "rss \u003c= 512 MB",
+      "measured": 8.8828125,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "窗口采样 VmRSS=8.9MB"
+    },
+    {
+      "name": "window_02_p99_latency",
+      "requirement": "高熵边界每窗口单条 p99 ≤ 25μs",
+      "threshold": "p99 \u003c= 25 us",
+      "measured": 13.835,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "writes=12262 avg=1.39us max=224.5us"
+    },
+    {
+      "name": "window_02_occupancy",
+      "requirement": "高熵边界每窗口压缩占用 ≤ 60%",
+      "threshold": "occ \u003c= 0.60",
+      "measured": 0.0013097095132346102,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "seal=26199712ns / wall=5001ms"
+    },
+    {
+      "name": "window_02_rss",
+      "requirement": "每窗口当前 RSS ≤ 512MB",
+      "threshold": "rss \u003c= 512 MB",
+      "measured": 9.3984375,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "窗口采样 VmRSS=9.4MB"
+    },
+    {
+      "name": "window_03_p99_latency",
+      "requirement": "高熵边界每窗口单条 p99 ≤ 25μs",
+      "threshold": "p99 \u003c= 25 us",
+      "measured": 14.328,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "writes=12392 avg=1.57us max=513.5us"
+    },
+    {
+      "name": "window_03_occupancy",
+      "requirement": "高熵边界每窗口压缩占用 ≤ 60%",
+      "threshold": "occ \u003c= 0.60",
+      "measured": 0.00151584886068917,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "seal=30319424ns / wall=5000ms"
+    },
+    {
+      "name": "window_03_rss",
+      "requirement": "每窗口当前 RSS ≤ 512MB",
+      "threshold": "rss \u003c= 512 MB",
+      "measured": 8.78125,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "窗口采样 VmRSS=8.8MB"
+    },
+    {
+      "name": "window_04_p99_latency",
+      "requirement": "高熵边界每窗口单条 p99 ≤ 25μs",
+      "threshold": "p99 \u003c= 25 us",
+      "measured": 14.677,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "writes=12402 avg=1.54us max=270.8us"
+    },
+    {
+      "name": "window_04_occupancy",
+      "requirement": "高熵边界每窗口压缩占用 ≤ 60%",
+      "threshold": "occ \u003c= 0.60",
+      "measured": 0.001488922563948334,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "seal=29786487ns / wall=5001ms"
+    },
+    {
+      "name": "window_04_rss",
+      "requirement": "每窗口当前 RSS ≤ 512MB",
+      "threshold": "rss \u003c= 512 MB",
+      "measured": 8.6328125,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "窗口采样 VmRSS=8.6MB"
+    },
+    {
+      "name": "window_05_p99_latency",
+      "requirement": "高熵边界每窗口单条 p99 ≤ 25μs",
+      "threshold": "p99 \u003c= 25 us",
+      "measured": 15.021,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "writes=12252 avg=1.46us max=168.8us"
+    },
+    {
+      "name": "window_05_occupancy",
+      "requirement": "高熵边界每窗口压缩占用 ≤ 60%",
+      "threshold": "occ \u003c= 0.60",
+      "measured": 0.001383312970411058,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "seal=27666442ns / wall=5000ms"
+    },
+    {
+      "name": "window_05_rss",
+      "requirement": "每窗口当前 RSS ≤ 512MB",
+      "threshold": "rss \u003c= 512 MB",
+      "measured": 9.44921875,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "窗口采样 VmRSS=9.4MB"
+    },
+    {
+      "name": "window_06_p99_latency",
+      "requirement": "高熵边界每窗口单条 p99 ≤ 25μs",
+      "threshold": "p99 \u003c= 25 us",
+      "measured": 13.444,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "writes=12456 avg=1.54us max=1987.2us"
+    },
+    {
+      "name": "window_06_occupancy",
+      "requirement": "高熵边界每窗口压缩占用 ≤ 60%",
+      "threshold": "occ \u003c= 0.60",
+      "measured": 0.0013494906663303432,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "seal=26998428ns / wall=5001ms"
+    },
+    {
+      "name": "window_06_rss",
+      "requirement": "每窗口当前 RSS ≤ 512MB",
+      "threshold": "rss \u003c= 512 MB",
+      "measured": 9.1875,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "窗口采样 VmRSS=9.2MB"
+    },
+    {
+      "name": "window_07_p99_latency",
+      "requirement": "高熵边界每窗口单条 p99 ≤ 25μs",
+      "threshold": "p99 \u003c= 25 us",
+      "measured": 12.81,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "writes=12516 avg=1.33us max=152.9us"
+    },
+    {
+      "name": "window_07_occupancy",
+      "requirement": "高熵边界每窗口压缩占用 ≤ 60%",
+      "threshold": "occ \u003c= 0.60",
+      "measured": 0.0012999922809505606,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "seal=26006483ns / wall=5001ms"
+    },
+    {
+      "name": "window_07_rss",
+      "requirement": "每窗口当前 RSS ≤ 512MB",
+      "threshold": "rss \u003c= 512 MB",
+      "measured": 8.70703125,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "窗口采样 VmRSS=8.7MB"
+    },
+    {
+      "name": "long_rss_drift",
+      "requirement": "长期运行 RSS 前后段中位数漂移 ≤ +15%（无泄漏/不退化）",
+      "threshold": "last/first - 1 \u003c= 0.15",
+      "measured": 0.03430079155672816,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "按窗口 RSS 中位数比较"
+    },
+    {
+      "name": "long_latency_drift",
+      "requirement": "长期运行后段平均延迟相对前段恶化 ≤ 50%",
+      "threshold": "lastAvg/firstAvg - 1 \u003c= 0.5",
+      "measured": -0.11334156886967262,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "按窗口 avg us 比较"
+    },
+    {
+      "name": "long_peak_rss_mb",
+      "requirement": "长稳进程峰值 RSS ≤ 512MB",
+      "threshold": "Maxrss \u003c= 512 MB",
+      "measured": 9.5078125,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "rusage Maxrss=9.5MB；文件=50.0MB（落盘不驻留）"
+    },
+    {
+      "name": "long_incompressible_passthrough",
+      "requirement": "极低可压缩性边界全部走直通，不硬压、不膨胀",
+      "threshold": "CodecNone == Blocks 且 FallbackRaw == Blocks",
+      "measured": 12272,
+      "unit": "blocks",
+      "pass": true,
+      "hard": true,
+      "detail": "blocks=12272 none=12272 fallback=12272 lz4=0"
+    },
+    {
+      "name": "long_counter_exact",
+      "requirement": "长稳并发写入计数精确、无错误",
+      "threshold": "Writes == 总序号 且 Errors == 0",
+      "measured": 98157,
+      "unit": "count",
+      "pass": true,
+      "hard": true,
+      "detail": "原子 Writes=98157 序号=98157 pipelineErrors=0 workerErrors=0"
+    },
+    {
+      "name": "long_read_consistency",
+      "requirement": "长稳结束后全量回读高熵记录，内容与生成时逐字节一致",
+      "threshold": "mismatch = 0",
+      "measured": 0,
+      "unit": "count",
+      "pass": true,
+      "hard": true,
+      "detail": "扫描块/记录=98157/98157（序号=98157）不一致=0 校验坏=0 容器解码错误=\u003cnil\u003e"
+    }
+  ],
+  "pass": true,
+  "extra": {
+    "all_windows_ok": true,
+    "file_bytes": 52464972,
+    "latency_drift": -0.11334156886967262,
+    "mismatches": 0,
+    "peak_rss_mb": 9.5078125,
+    "rss_drift": 0.03430079155672816,
+    "scanned_records": 98157,
+    "seq_counter": 98157,
+    "windows": [
+      {
+        "index": 0,
+        "wall_ms": 5000,
+        "writes": 12127,
+        "avg_us": 1.514,
+        "p50_us": 0.59,
+        "p95_us": 5.226,
+        "p99_us": 14.546,
+        "max_us": 266.702,
+        "occupancy": 0.0013290381761736458,
+        "rss_mb": 8.359375,
+        "seal_ns_delta": 26585524
+      },
+      {
+        "index": 1,
+        "wall_ms": 5001,
+        "writes": 11750,
+        "avg_us": 1.724,
+        "p50_us": 0.636,
+        "p95_us": 5.333,
+        "p99_us": 14.619,
+        "max_us": 797.662,
+        "occupancy": 0.0014342795173332326,
+        "rss_mb": 8.8828125,
+        "seal_ns_delta": 28693587
+      },
+      {
+        "index": 2,
+        "wall_ms": 5001,
+        "writes": 12262,
+        "avg_us": 1.386,
+        "p50_us": 0.542,
+        "p95_us": 4.841,
+        "p99_us": 13.835,
+        "max_us": 224.468,
+        "occupancy": 0.0013097095132346102,
+        "rss_mb": 9.3984375,
+        "seal_ns_delta": 26199712
+      },
+      {
+        "index": 3,
+        "wall_ms": 5000,
+        "writes": 12392,
+        "avg_us": 1.57,
+        "p50_us": 0.588,
+        "p95_us": 5.091,
+        "p99_us": 14.328,
+        "max_us": 513.537,
+        "occupancy": 0.00151584886068917,
+        "rss_mb": 8.78125,
+        "seal_ns_delta": 30319424
+      },
+      {
+        "index": 4,
+        "wall_ms": 5001,
+        "writes": 12402,
+        "avg_us": 1.541,
+        "p50_us": 0.639,
+        "p95_us": 5.266,
+        "p99_us": 14.677,
+        "max_us": 270.767,
+        "occupancy": 0.001488922563948334,
+        "rss_mb": 8.6328125,
+        "seal_ns_delta": 29786487
+      },
+      {
+        "index": 5,
+        "wall_ms": 5000,
+        "writes": 12252,
+        "avg_us": 1.455,
+        "p50_us": 0.55,
+        "p95_us": 4.922,
+        "p99_us": 15.021,
+        "max_us": 168.754,
+        "occupancy": 0.001383312970411058,
+        "rss_mb": 9.44921875,
+        "seal_ns_delta": 27666442
+      },
+      {
+        "index": 6,
+        "wall_ms": 5001,
+        "writes": 12456,
+        "avg_us": 1.545,
+        "p50_us": 0.569,
+        "p95_us": 4.844,
+        "p99_us": 13.444,
+        "max_us": 1987.177,
+        "occupancy": 0.0013494906663303432,
+        "rss_mb": 9.1875,
+        "seal_ns_delta": 26998428
+      },
+      {
+        "index": 7,
+        "wall_ms": 5001,
+        "writes": 12516,
+        "avg_us": 1.326,
+        "p50_us": 0.593,
+        "p95_us": 4.551,
+        "p99_us": 12.81,
+        "max_us": 152.882,
+        "occupancy": 0.0012999922809505606,
+        "rss_mb": 8.70703125,
+        "seal_ns_delta": 26006483
+      }
+    ]
+  }
+}

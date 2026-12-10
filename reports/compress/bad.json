@@ -1,0 +1,95 @@
+{
+  "scenario": "bad-fault-repro",
+  "uid": "reczz28juXWUa7wZ",
+  "started_at": "2026-12-11T04:20:55+08:00",
+  "host": {
+    "go_version": "go1.26.8",
+    "cpus": 16,
+    "mem_total_mb": 7837,
+    "mem_available_mb_at_start": 2547
+  },
+  "config": {
+    "legacy_codec": "gzip-per-record-level9-fresh-writer",
+    "record_bytes": 172,
+    "records": 20000
+  },
+  "checks": [
+    {
+      "name": "bad_legacy_p50_over_budget",
+      "requirement": "修复前单条处理应越过新预算 25μs（题面 58μs）",
+      "threshold": "p50 \u003e 25us 即复现",
+      "measured": 39.262,
+      "unit": "us",
+      "pass": true,
+      "hard": true,
+      "detail": "avg=87.46us p99=520.80us max=1431.93us（题面现象 12→58μs）"
+    },
+    {
+      "name": "bad_legacy_occupancy_high",
+      "requirement": "修复前压缩处理占用应接近饱和（题面 92%）",
+      "threshold": "occupancy \u003e= 0.70 即复现",
+      "measured": 0.9934714220153369,
+      "unit": "ratio",
+      "pass": true,
+      "hard": true,
+      "detail": "压缩计时/循环墙钟=99.3%；进程 CPU=1.59 核"
+    },
+    {
+      "name": "bad_legacy_ratio_poor",
+      "requirement": "修复前逐条压缩率应只有约 1.1 倍",
+      "threshold": "ratio \u003c= 1.35x 即复现",
+      "measured": 1.0092562818493949,
+      "unit": "x",
+      "pass": true,
+      "hard": true,
+      "detail": "帧字节=3600000 / gzip 流字节=3566983（题面 1.1x）"
+    },
+    {
+      "name": "bad_latency_regression_vs_raw",
+      "requirement": "开启（旧）压缩相对不压缩应有数量级延迟回归",
+      "threshold": "legacy avg / raw avg \u003e= 3",
+      "measured": 244.99159663865547,
+      "unit": "x",
+      "pass": true,
+      "hard": true,
+      "detail": "legacy avg=87.46us vs raw avg=0.357us"
+    },
+    {
+      "name": "bad_legacy_streams_decodable",
+      "requirement": "故障路径产物自身必须是合法 gzip（对照实现正确）",
+      "threshold": "抽样解码全部成功",
+      "measured": 207,
+      "unit": "count",
+      "pass": true,
+      "hard": true,
+      "detail": "抽样 207 条 gzip 流全部可解"
+    },
+    {
+      "name": "bad_disk_off_vs_legacy_on",
+      "requirement": "同一负载关压缩与旧逐条压缩的磁盘比（诊断，题面“关压缩涨 3 倍”的同构对照之一）",
+      "threshold": "诊断项",
+      "measured": 1.0090532366068061,
+      "unit": "x",
+      "pass": true,
+      "hard": false,
+      "detail": "raw-off=3680000B legacy-on=3646983B；新块压缩的关/开倍数见 accept.disk_off_over_compressed"
+    }
+  ],
+  "pass": true,
+  "extra": {
+    "cpu_cores": 1.5919785344714834,
+    "frame_bytes": 3600000,
+    "legacy_avg_us": 87.462,
+    "legacy_bytes": 3566983,
+    "legacy_max_us": 1431.932,
+    "legacy_p50_us": 39.262,
+    "legacy_p95_us": 320.94,
+    "legacy_p99_us": 520.8,
+    "legacy_ratio": 1.0092562818493949,
+    "occupancy": 0.9934714220153369,
+    "off_over_legacy": 1.0090532366068061,
+    "raw_avg_us": 0.357,
+    "raw_loop_ms": 8,
+    "raw_p99_us": 0.173
+  }
+}

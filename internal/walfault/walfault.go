@@ -5,16 +5,16 @@ package walfault
 type Mode int
 
 const (
-	Truncate Mode = iota // 从某个偏移截断
-	FlipByte             // 翻转某字节
-	BadLength            // 伪造超长长度字段
+	Truncate  Mode = iota // 从某个偏移截断
+	FlipByte              // 翻转某字节
+	BadLength             // 伪造超长长度字段
 )
 
 // Record 是一条记录。
 type Record struct {
-	Len   int
-	Body  []byte
-	Good  bool
+	Len  int
+	Body []byte
+	Good bool
 }
 
 // Inject 按模式破坏最后一条记录。

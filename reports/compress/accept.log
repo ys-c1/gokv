@@ -1,0 +1,25 @@
+accept-A: 300000 writes in 255.004288ms (1176451 rec/s)
+accept-A: write(foreground) avg=0.249us p50=0.091 p95=0.506 p99=1.745 p999=15.470 max=308.79
+accept-A: seal/record=509ns laneOcc=0.150 ratioWire=2.362x ratioFile=2.357x disk/logical=0.424 blocks=13048 lz4=13048 none=0 fallback=0 workers=4
+accept-B: off=54260968B on=21893600B  off/on=2.48x（关压缩相对块压缩的磁盘倍数）
+accept-C: scanned blocks=13048 records=300000 (metric blocks=13048) mismatch=0 checksumBad=0
+accept-D: writes=80000 want=80000 logical=13840000/13840000 compressed=7065671 frameSum=7065671 records=80000 mismatch=0 badReadPackets=0 validatedReads=258984
+accept-E: peakRSS=25.9MB heapAlloc=0.4MB sys=34.9MB processCPU=1.86 cores
+
+===== accept-sla 验收门 =====
+[PASS][硬门] write_p99_latency_us                   measured=1.745          us     threshold=p99 <= 25 us           前台 Write 样本 300000：avg=0.249 p50=0.091 p95=0.506 p999=15.470 max=308.79（不含后台块压缩等待）
+[PASS][硬门] write_avg_latency_us                   measured=0.249          us     threshold=avg <= 10 us           前台只做分帧拷贝、分片锁与队列入队
+[PASS][硬门] compress_per_record_ns                 measured=509.429        ns     threshold=SealNs/records <= 25000 ns 块密封总墙钟 152828603ns / 300000 条；4 个 worker 并行
+[PASS][硬门] compress_stage_occupancy               measured=0.150          ratio  threshold=SealNs/(elapsed*workers) <= 0.60 按 4 条压缩 worker 车道归一；密封累计 152.8ms / 前台运行 255.0ms；整进程 CPU=1.86 核（16 核机器）
+[PASS][硬门] compression_ratio                      measured=2.362          x      threshold=ratio >= 1.8 x         logical=51600000 compressedFrames=21841400（按文件口径 2.357x）；LZ4 块=13048 直通=0
+[PASS][硬门] disk_usage_vs_logical                  measured=0.424          x      threshold=fileBytes/logical <= 2.0 容器文件=21893600B / 逻辑=51600000B（0.424x）
+[PASS][诊断] disk_off_over_compressed               measured=2.478          x      threshold=诊断项，期望 >= 1.8          accept-off.dat=54260968B vs accept-on.dat=21893600B
+[PASS][硬门] read_consistency_mismatches            measured=0.000          count  threshold=mismatch = 0           扫描 300000 条记录 / 13048 块；内容不一致=0 校验和坏包=0
+[PASS][硬门] concur_writes_counter_exact            measured=80000.000      count  threshold=Writes == %d           期望 80000，原子计数=80000
+[PASS][硬门] concur_logical_bytes_counter_exact     measured=13840000.000   bytes  threshold=LogicalBytes == sum(key+value) 记账=13840000 独立累加=13840000
+[PASS][硬门] concur_compressed_bytes_counter_exact  measured=7065671.000    bytes  threshold=CompressedBytes == sum(frame len) 原子记账=7065671 遍历帧求和=7065671
+[PASS][硬门] concur_errors_zero                     measured=0.000          count  threshold=Errors = 0             pipeline 原子错误计数=0
+[PASS][硬门] concur_read_packets_consistent         measured=0.000          count  threshold=badPackets = 0 且最终扫描 mismatch = 0 并发读者校验记录包=258984 坏包=0；收尾全扫=80000 条 不一致=0
+[PASS][硬门] peak_rss_mb                            measured=25.930         MB     threshold=Maxrss <= 512 MB       rusage Maxrss=25.9MB；HeapAlloc=0.4MB；软上限=448MB
+---- accept-sla: 全部硬门通过 ----
+accept 报告已写入 /home/ys/feedback/uidreczz28juXWUa7wZ/reports/compress/accept.json (pass=true)

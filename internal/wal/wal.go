@@ -83,6 +83,6 @@ func (w *WAL) Replay(fn func([]byte) error) (int, error) {
 }
 
 // Sync 刷盘；Size 返回当前字节数。
-func (w *WAL) Sync() error { return w.f.Sync() }
-func (w *WAL) Size() int64 { return w.n }
+func (w *WAL) Sync() error  { return w.f.Sync() }
+func (w *WAL) Size() int64  { return w.n }
 func (w *WAL) Close() error { return w.f.Close() }

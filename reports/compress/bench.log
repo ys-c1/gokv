@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: gokv/internal/compress
+cpu: 13th Gen Intel(R) Core(TM) i7-13620H
+BenchmarkLZ4Encode_4K_Compressible-16      	  297908	      3888 ns/op	1053.38 MB/s	    4894 B/op	       1 allocs/op
+BenchmarkLZ4Encode_4K_Random-16            	  269364	      5959 ns/op	 687.38 MB/s	    4901 B/op	       1 allocs/op
+BenchmarkFlateSpeedEncode_4K-16            	  241999	      4958 ns/op	 826.18 MB/s	     117 B/op	       1 allocs/op
+BenchmarkLegacyPerRecord_220B-16           	   10000	    159303 ns/op	   1.38 MB/s	  814108 B/op	      20 allocs/op
+BenchmarkPipelineWrite_Auto-16             	 3643190	       336.3 ns/op	 689.96 MB/s	    1172 B/op	       1 allocs/op
+BenchmarkPipelineWrite_Auto_Parallel-16    	 2463025	       408.2 ns/op	 568.33 MB/s	    1233 B/op	       3 allocs/op
+PASS
+ok  	gokv/internal/compress	9.001s

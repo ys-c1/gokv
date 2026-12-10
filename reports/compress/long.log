@@ -1,0 +1,44 @@
+long: duration=40s window=5s writers=2 pace=41.643µs/record target=24.0MiB/s
+long: records=98157 errors=0 blocks=12272 none=12272 fallback=12272 lz4=0 file=50.0MB peakRSS=9.5MB windows=8
+  win00 wall=  5.0s writes=  12127 p99= 14.55us occ=0.001 rss=   8.4MB max= 266.7us
+  win01 wall=  5.0s writes=  11750 p99= 14.62us occ=0.001 rss=   8.9MB max= 797.7us
+  win02 wall=  5.0s writes=  12262 p99= 13.84us occ=0.001 rss=   9.4MB max= 224.5us
+  win03 wall=  5.0s writes=  12392 p99= 14.33us occ=0.002 rss=   8.8MB max= 513.5us
+  win04 wall=  5.0s writes=  12402 p99= 14.68us occ=0.001 rss=   8.6MB max= 270.8us
+  win05 wall=  5.0s writes=  12252 p99= 15.02us occ=0.001 rss=   9.4MB max= 168.8us
+  win06 wall=  5.0s writes=  12456 p99= 13.44us occ=0.001 rss=   9.2MB max=1987.2us
+  win07 wall=  5.0s writes=  12516 p99= 12.81us occ=0.001 rss=   8.7MB max= 152.9us
+
+===== long-incompressible-boundary 验收门 =====
+[PASS][硬门] window_00_p99_latency                  measured=14.546         us     threshold=p99 <= 25 us           writes=12127 avg=1.51us max=266.7us
+[PASS][硬门] window_00_occupancy                    measured=0.001          ratio  threshold=occ <= 0.60            seal=26585524ns / wall=5000ms
+[PASS][硬门] window_00_rss                          measured=8.359          MB     threshold=rss <= 512 MB          窗口采样 VmRSS=8.4MB
+[PASS][硬门] window_01_p99_latency                  measured=14.619         us     threshold=p99 <= 25 us           writes=11750 avg=1.72us max=797.7us
+[PASS][硬门] window_01_occupancy                    measured=0.001          ratio  threshold=occ <= 0.60            seal=28693587ns / wall=5001ms
+[PASS][硬门] window_01_rss                          measured=8.883          MB     threshold=rss <= 512 MB          窗口采样 VmRSS=8.9MB
+[PASS][硬门] window_02_p99_latency                  measured=13.835         us     threshold=p99 <= 25 us           writes=12262 avg=1.39us max=224.5us
+[PASS][硬门] window_02_occupancy                    measured=0.001          ratio  threshold=occ <= 0.60            seal=26199712ns / wall=5001ms
+[PASS][硬门] window_02_rss                          measured=9.398          MB     threshold=rss <= 512 MB          窗口采样 VmRSS=9.4MB
+[PASS][硬门] window_03_p99_latency                  measured=14.328         us     threshold=p99 <= 25 us           writes=12392 avg=1.57us max=513.5us
+[PASS][硬门] window_03_occupancy                    measured=0.002          ratio  threshold=occ <= 0.60            seal=30319424ns / wall=5000ms
+[PASS][硬门] window_03_rss                          measured=8.781          MB     threshold=rss <= 512 MB          窗口采样 VmRSS=8.8MB
+[PASS][硬门] window_04_p99_latency                  measured=14.677         us     threshold=p99 <= 25 us           writes=12402 avg=1.54us max=270.8us
+[PASS][硬门] window_04_occupancy                    measured=0.001          ratio  threshold=occ <= 0.60            seal=29786487ns / wall=5001ms
+[PASS][硬门] window_04_rss                          measured=8.633          MB     threshold=rss <= 512 MB          窗口采样 VmRSS=8.6MB
+[PASS][硬门] window_05_p99_latency                  measured=15.021         us     threshold=p99 <= 25 us           writes=12252 avg=1.46us max=168.8us
+[PASS][硬门] window_05_occupancy                    measured=0.001          ratio  threshold=occ <= 0.60            seal=27666442ns / wall=5000ms
+[PASS][硬门] window_05_rss                          measured=9.449          MB     threshold=rss <= 512 MB          窗口采样 VmRSS=9.4MB
+[PASS][硬门] window_06_p99_latency                  measured=13.444         us     threshold=p99 <= 25 us           writes=12456 avg=1.54us max=1987.2us
+[PASS][硬门] window_06_occupancy                    measured=0.001          ratio  threshold=occ <= 0.60            seal=26998428ns / wall=5001ms
+[PASS][硬门] window_06_rss                          measured=9.188          MB     threshold=rss <= 512 MB          窗口采样 VmRSS=9.2MB
+[PASS][硬门] window_07_p99_latency                  measured=12.810         us     threshold=p99 <= 25 us           writes=12516 avg=1.33us max=152.9us
+[PASS][硬门] window_07_occupancy                    measured=0.001          ratio  threshold=occ <= 0.60            seal=26006483ns / wall=5001ms
+[PASS][硬门] window_07_rss                          measured=8.707          MB     threshold=rss <= 512 MB          窗口采样 VmRSS=8.7MB
+[PASS][硬门] long_rss_drift                         measured=0.034          ratio  threshold=last/first - 1 <= 0.15 按窗口 RSS 中位数比较
+[PASS][硬门] long_latency_drift                     measured=-0.113         ratio  threshold=lastAvg/firstAvg - 1 <= 0.5 按窗口 avg us 比较
+[PASS][硬门] long_peak_rss_mb                       measured=9.508          MB     threshold=Maxrss <= 512 MB       rusage Maxrss=9.5MB；文件=50.0MB（落盘不驻留）
+[PASS][硬门] long_incompressible_passthrough        measured=12272.000      blocks threshold=CodecNone == Blocks 且 FallbackRaw == Blocks blocks=12272 none=12272 fallback=12272 lz4=0
+[PASS][硬门] long_counter_exact                     measured=98157.000      count  threshold=Writes == 总序号 且 Errors == 0 原子 Writes=98157 序号=98157 pipelineErrors=0 workerErrors=0
+[PASS][硬门] long_read_consistency                  measured=0.000          count  threshold=mismatch = 0           扫描块/记录=98157/98157（序号=98157）不一致=0 校验坏=0 容器解码错误=<nil>
+---- long-incompressible-boundary: 全部硬门通过 ----
+long 报告已写入 /home/ys/feedback/uidreczz28juXWUa7wZ/reports/compress/long.json (pass=true)

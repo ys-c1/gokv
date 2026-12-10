@@ -1,0 +1,58 @@
+
+================ 压缩验收总表 ================
+[PASS] bad-fault-repro (bad.json)
+  ✅ bad_legacy_p50_over_budget             measured=39.2620 us     threshold=p50 > 25us 即复现
+  ✅ bad_legacy_occupancy_high              measured=0.9935 ratio  threshold=occupancy >= 0.70 即复现
+  ✅ bad_legacy_ratio_poor                  measured=1.0093 x      threshold=ratio <= 1.35x 即复现
+  ✅ bad_latency_regression_vs_raw          measured=244.9916 x      threshold=legacy avg / raw avg >= 3
+  ✅ bad_legacy_streams_decodable           measured=207.0000 count  threshold=抽样解码全部成功
+  ✅ bad_disk_off_vs_legacy_on              measured=1.0091 x      threshold=诊断项
+[PASS] accept-sla (accept.json)
+  ✅ write_p99_latency_us                   measured=1.7450 us     threshold=p99 <= 25 us
+  ✅ write_avg_latency_us                   measured=0.2490 us     threshold=avg <= 10 us
+  ✅ compress_per_record_ns                 measured=509.4287 ns     threshold=SealNs/records <= 25000 ns
+  ✅ compress_stage_occupancy               measured=0.1498 ratio  threshold=SealNs/(elapsed*workers) <= 0.60
+  ✅ compression_ratio                      measured=2.3625 x      threshold=ratio >= 1.8 x
+  ✅ disk_usage_vs_logical                  measured=0.4243 x      threshold=fileBytes/logical <= 2.0
+  ✅ disk_off_over_compressed               measured=2.4784 x      threshold=诊断项，期望 >= 1.8
+  ✅ read_consistency_mismatches            measured=0.0000 count  threshold=mismatch = 0
+  ✅ concur_writes_counter_exact            measured=80000.0000 count  threshold=Writes == %d
+  ✅ concur_logical_bytes_counter_exact     measured=13840000.0000 bytes  threshold=LogicalBytes == sum(key+value)
+  ✅ concur_compressed_bytes_counter_exact  measured=7065671.0000 bytes  threshold=CompressedBytes == sum(frame len)
+  ✅ concur_errors_zero                     measured=0.0000 count  threshold=Errors = 0
+  ✅ concur_read_packets_consistent         measured=0.0000 count  threshold=badPackets = 0 且最终扫描 mismatch = 0
+  ✅ peak_rss_mb                            measured=25.9297 MB     threshold=Maxrss <= 512 MB
+[PASS] long-incompressible-boundary (long.json)
+  ✅ window_00_p99_latency                  measured=14.5460 us     threshold=p99 <= 25 us
+  ✅ window_00_occupancy                    measured=0.0013 ratio  threshold=occ <= 0.60
+  ✅ window_00_rss                          measured=8.3594 MB     threshold=rss <= 512 MB
+  ✅ window_01_p99_latency                  measured=14.6190 us     threshold=p99 <= 25 us
+  ✅ window_01_occupancy                    measured=0.0014 ratio  threshold=occ <= 0.60
+  ✅ window_01_rss                          measured=8.8828 MB     threshold=rss <= 512 MB
+  ✅ window_02_p99_latency                  measured=13.8350 us     threshold=p99 <= 25 us
+  ✅ window_02_occupancy                    measured=0.0013 ratio  threshold=occ <= 0.60
+  ✅ window_02_rss                          measured=9.3984 MB     threshold=rss <= 512 MB
+  ✅ window_03_p99_latency                  measured=14.3280 us     threshold=p99 <= 25 us
+  ✅ window_03_occupancy                    measured=0.0015 ratio  threshold=occ <= 0.60
+  ✅ window_03_rss                          measured=8.7812 MB     threshold=rss <= 512 MB
+  ✅ window_04_p99_latency                  measured=14.6770 us     threshold=p99 <= 25 us
+  ✅ window_04_occupancy                    measured=0.0015 ratio  threshold=occ <= 0.60
+  ✅ window_04_rss                          measured=8.6328 MB     threshold=rss <= 512 MB
+  ✅ window_05_p99_latency                  measured=15.0210 us     threshold=p99 <= 25 us
+  ✅ window_05_occupancy                    measured=0.0014 ratio  threshold=occ <= 0.60
+  ✅ window_05_rss                          measured=9.4492 MB     threshold=rss <= 512 MB
+  ✅ window_06_p99_latency                  measured=13.4440 us     threshold=p99 <= 25 us
+  ✅ window_06_occupancy                    measured=0.0013 ratio  threshold=occ <= 0.60
+  ✅ window_06_rss                          measured=9.1875 MB     threshold=rss <= 512 MB
+  ✅ window_07_p99_latency                  measured=12.8100 us     threshold=p99 <= 25 us
+  ✅ window_07_occupancy                    measured=0.0013 ratio  threshold=occ <= 0.60
+  ✅ window_07_rss                          measured=8.7070 MB     threshold=rss <= 512 MB
+  ✅ long_rss_drift                         measured=0.0343 ratio  threshold=last/first - 1 <= 0.15
+  ✅ long_latency_drift                     measured=-0.1133 ratio  threshold=lastAvg/firstAvg - 1 <= 0.5
+  ✅ long_peak_rss_mb                       measured=9.5078 MB     threshold=Maxrss <= 512 MB
+  ✅ long_incompressible_passthrough        measured=12272.0000 blocks threshold=CodecNone == Blocks 且 FallbackRaw == Blocks
+  ✅ long_counter_exact                     measured=98157.0000 count  threshold=Writes == 总序号 且 Errors == 0
+  ✅ long_read_consistency                  measured=0.0000 count  threshold=mismatch = 0
+
+================ 全部硬门通过 ================
+汇总已写入 /home/ys/feedback/uidreczz28juXWUa7wZ/reports/compress/SUMMARY.md

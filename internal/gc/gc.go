@@ -3,9 +3,9 @@ package gc
 
 // Version 是一个数据版本。
 type Version struct {
-	ID      int
-	Bytes   int64
-	Pinned  bool
+	ID     int
+	Bytes  int64
+	Pinned bool
 }
 
 // Plan 选出可回收版本：钉住的永不可回收，非钉住只保留最近 keep 个。

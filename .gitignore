@@ -1,0 +1,10 @@
+# 本地构建产物
+/bin/
+*.test
+*.out
+
+# 压缩验收的大规模运行产物（JSON 报告与日志在 reports/compress/ 下保留）
+.compress-verify-run/
+
+# 编辑器/系统
+.DS_Store

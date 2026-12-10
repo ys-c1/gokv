@@ -1,0 +1,14 @@
+bad: records=20000 frameTotal=3600000 encTotal=3566983 legacyRatio=1.009x
+bad: legacy avg=87.46us p50=39.26us p99=520.80us max=1431.93us
+bad: raw   avg=0.357us p99=0.173us  regression=245.0x
+bad: stage occupancy=0.993  process cpu cores=1.59  rawOff/legacyOn=1.01x
+
+===== bad-fault-repro 验收门 =====
+[PASS][硬门] bad_legacy_p50_over_budget             measured=39.262         us     threshold=p50 > 25us 即复现         avg=87.46us p99=520.80us max=1431.93us（题面现象 12→58μs）
+[PASS][硬门] bad_legacy_occupancy_high              measured=0.993          ratio  threshold=occupancy >= 0.70 即复现  压缩计时/循环墙钟=99.3%；进程 CPU=1.59 核
+[PASS][硬门] bad_legacy_ratio_poor                  measured=1.009          x      threshold=ratio <= 1.35x 即复现     帧字节=3600000 / gzip 流字节=3566983（题面 1.1x）
+[PASS][硬门] bad_latency_regression_vs_raw          measured=244.992        x      threshold=legacy avg / raw avg >= 3 legacy avg=87.46us vs raw avg=0.357us
+[PASS][硬门] bad_legacy_streams_decodable           measured=207.000        count  threshold=抽样解码全部成功               抽样 207 条 gzip 流全部可解
+[PASS][诊断] bad_disk_off_vs_legacy_on              measured=1.009          x      threshold=诊断项                    raw-off=3680000B legacy-on=3646983B；新块压缩的关/开倍数见 accept.disk_off_over_compressed
+---- bad-fault-repro: 全部硬门通过 ----
+bad 报告已写入 /home/ys/feedback/uidreczz28juXWUa7wZ/reports/compress/bad.json (pass=true)

@@ -1,0 +1,10 @@
+# 本地验收运行目录与构建产物
+.verify-run/
+.verify-bin/
+/indexverify
+/gokv
+*.test
+*.out
+
+# Go
+/vendor/

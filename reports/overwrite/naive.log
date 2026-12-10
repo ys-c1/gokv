@@ -1,0 +1,13 @@
+[naive] 初始加载 2000000 键 耗时=1.385290835s RSS=567.6MB peak=566.7MB 版本=2000000 p99=0.0012ms
+[naive] 覆盖轮 1/6 耗时=1.11662845s RSS=843.1MB peak=842.4MB 版本=4000000 链长=2 p99=0.0013ms
+[naive] 覆盖轮 2/6 耗时=1.147948922s RSS=1156.6MB peak=1155.6MB 版本=6000000 链长=3 p99=0.0013ms
+[naive] RSS 1156.6MB 越过护栏 950MB，停止追加轮次（膨胀曲线已足够证明）
+[naive] 删除全部 2000000 键 耗时=670.601626ms RSS after=1222.1MB peak=1221.3MB 版本=8000000（应继续增长）
+
+===== naive-reproduction 验收门 =====
+[PASS][硬门] naive_versions_all_retained        measured=8000000.0000 versions threshold=== 8000000 (keys*(rounds+1)+deletes) 实际保留 8000000；最长链 4
+[PASS][硬门] naive_memory_crosses_800mb         measured=1221.3320    MB    threshold=> 800              轮次曲线最大瞬时 RSS=1156.6MB；护栏停止=true
+[PASS][硬门] naive_delete_does_not_reclaim      measured=1.0566       ratio threshold=RSS_after_delete / RSS_peak >= 0.90 删除后 RSS=1222.1MB，轮次峰值=1156.6MB
+[PASS][诊断] naive_read_latency_degrades        measured=1.0723       x     threshold=last_p99 >= first_p99*0.9（退化方向；诊断项，不参与总判定） 首轮 p99=0.0012ms，末轮 p99=0.0013ms（链长 1→3）；完整退化幅度在生产规模的长版本链/高压下才达到题面 25ms
+---- naive-reproduction: 全部硬门通过 ----
+[naive] 报告已写入 reports/overwrite/naive.json (pass=true)

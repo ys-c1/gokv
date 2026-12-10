@@ -1,0 +1,204 @@
+{
+  "scenario": "accept-sla",
+  "uid": "reczz28jocd7RQ11",
+  "started_at": "2026-12-11T01:46:28+08:00",
+  "host": {
+    "go_version": "go1.26.8",
+    "cpus": 16,
+    "mem_total_mb": 7837,
+    "mem_available_mb_at_start": 2703
+  },
+  "config": {
+    "concur_seconds": 10,
+    "go_memory_limit_mb": 640,
+    "hammer_keys": 10000,
+    "keys": 2000000,
+    "latency_reads": 1000000,
+    "overwrite_rounds": 12,
+    "readers": 16,
+    "sla_read_avg_ms": 1,
+    "sla_read_p99_ms": 3,
+    "sla_rss_mb": 800,
+    "value_bytes": 64,
+    "writers": 16
+  },
+  "checks": [
+    {
+      "name": "version_count_bounded_by_keys",
+      "requirement": "反复覆盖后保留版本数恒等于键数",
+      "threshold": "== 2000000",
+      "measured": 2000000,
+      "unit": "versions",
+      "pass": true,
+      "hard": false,
+      "detail": "keys=2000000 retained=2000000 rounds=12"
+    },
+    {
+      "name": "accounting_stable_across_overwrites",
+      "requirement": "等长覆盖不产生字节记账漂移",
+      "threshold": "== 144000000 bytes (keys*(8+value))",
+      "measured": 144000000,
+      "unit": "bytes",
+      "pass": true,
+      "hard": false,
+      "detail": "UserBytes=144000000（首轮口径），12 轮覆盖后不变"
+    },
+    {
+      "name": "overwrite_rss_flat",
+      "requirement": "多轮覆盖过程中 RSS 不随轮次持续上涨",
+      "threshold": "末轮 RSS 相对首轮漂移 \u003c= +15%",
+      "measured": 1.0632480709642143,
+      "unit": "%",
+      "pass": true,
+      "hard": false,
+      "detail": "首轮后 RSS=578.6MB，末轮后 RSS=584.8MB，轮次峰值=584.8MB"
+    },
+    {
+      "name": "read_p99_under_3ms",
+      "requirement": "读延迟不超过 3ms",
+      "threshold": "p99 \u003c= 3.0",
+      "measured": 0.001037,
+      "unit": "ms",
+      "pass": true,
+      "hard": true,
+      "detail": "avg=0.0006 p50=0.0006 p95=0.0008 p999=0.0095 max=0.3963 samples=1000000"
+    },
+    {
+      "name": "read_avg_under_1ms",
+      "requirement": "恢复题面健康基线（覆盖前约 1ms）",
+      "threshold": "avg \u003c= 1.0",
+      "measured": 0.000627,
+      "unit": "ms",
+      "pass": true,
+      "hard": true,
+      "detail": "p99=0.0010ms（门槛 3ms）"
+    },
+    {
+      "name": "concurrent_reads_coherent",
+      "requirement": "并发覆盖写入时读到的值一致（无撕裂/无损坏包）",
+      "threshold": "bad_reads == 0 且 write_errors == 0",
+      "measured": 0,
+      "unit": "bad_reads",
+      "pass": true,
+      "hard": true,
+      "detail": "writes=18506481 write_errors=0 reads=62874684 read_errors=0"
+    },
+    {
+      "name": "concurrent_read_p99_under_3ms",
+      "requirement": "并发覆盖期间读延迟不超过 3ms",
+      "threshold": "contended p99 \u003c= 3.0",
+      "measured": 0.045302,
+      "unit": "ms",
+      "pass": true,
+      "hard": true,
+      "detail": "avg=0.0024 p95=0.0019 p999=0.1896 max=21.5750 reservoir_samples=1920000（总读 62874684）"
+    },
+    {
+      "name": "final_full_keyspace_readback",
+      "requirement": "并发覆盖静止后全部 200 万键读到最后写入值",
+      "threshold": "mismatch == 0 且 read_error == 0",
+      "measured": 0,
+      "unit": "mismatches",
+      "pass": true,
+      "hard": true,
+      "detail": "keys=2000000 回读耗时=791.335196ms 样例=[]"
+    },
+    {
+      "name": "delete_all_keys_visible",
+      "requirement": "删除后键不可读（逐键核对 200 万）",
+      "threshold": "not_found == 2000000",
+      "measured": 2000000,
+      "unit": "keys",
+      "pass": true,
+      "hard": true,
+      "detail": "notFound=2000000 otherError=0 删除耗时=583.636189ms"
+    },
+    {
+      "name": "delete_accounting_zero",
+      "requirement": "删除后内存记账归零（索引项与值全部移除）",
+      "threshold": "Keys==0 且 UserBytes==0",
+      "measured": 0,
+      "unit": "bytes",
+      "pass": true,
+      "hard": true,
+      "detail": "stats={Keys:0 UserBytes:0 VersionsRetained:0 Shards:64}"
+    },
+    {
+      "name": "delete_reclaims_rss",
+      "requirement": "删除键之后占用被回收（对比故障实现的不回收）",
+      "threshold": "Store 存活时 Reclaim 后 RSS 较删除前下降 \u003e=10%",
+      "measured": 73.74678434883953,
+      "unit": "%",
+      "pass": true,
+      "hard": true,
+      "detail": "删除前 RSS=549.7MB；Store 存活回收后 RSS=144.3MB（GC 前 589.8MB），HeapAlloc 111.4-\u003e106.9MB；分片空桶仍保留"
+    },
+    {
+      "name": "store_usable_after_reclaim",
+      "requirement": "批量删除与回收后服务仍可正常读写",
+      "threshold": "probe Put/Get 内容与序号一致",
+      "measured": 1,
+      "unit": "ok",
+      "pass": true,
+      "hard": true,
+      "detail": "对回收后的 Store 写入探针键并逐字节读回，随后删除探针"
+    },
+    {
+      "name": "process_peak_rss_under_800mb",
+      "requirement": "常驻/峰值内存占用不超过 800MB",
+      "threshold": "peak RSS (rusage Maxrss) \u003c= 800",
+      "measured": 636.0234375,
+      "unit": "MB",
+      "pass": true,
+      "hard": true,
+      "detail": "当前 RSS=144.3MB；加载后=379.8MB 覆盖后=478.1MB；Go 内存限制=640MB"
+    }
+  ],
+  "pass": true,
+  "extra": {
+    "concurrent": {
+      "avg_ms": 0.002424,
+      "bad_reads": 0,
+      "p999_ms": 0.189591,
+      "p99_ms": 0.045302,
+      "read_errors": 0,
+      "reads": 62874684,
+      "write_errors": 0,
+      "writes": 18506481
+    },
+    "delete_duration_sec": 0.583636189,
+    "final_readback_mismatches": 0,
+    "heap_after_reclaim_mb": 106.87031555175781,
+    "latency": {
+      "avg_ms": 0.000627,
+      "max_ms": 0.396338,
+      "p50_ms": 0.00057,
+      "p95_ms": 0.000832,
+      "p999_ms": 0.009463,
+      "p99_ms": 0.001037
+    },
+    "load_duration_sec": 1.374897067,
+    "overwrite_duration_sec": 9.343442348,
+    "overwrite_round_rss_mb": [
+      578.63671875,
+      579.3828125,
+      580.21875,
+      583.640625,
+      583.64453125,
+      583.65625,
+      583.703125,
+      583.72265625,
+      583.796875,
+      583.859375,
+      584.78515625,
+      584.7890625
+    ],
+    "peak_rss_mb": 636.0234375,
+    "rss_after_load_mb": 379.81640625,
+    "rss_after_overwrite_mb": 478.0546875,
+    "rss_after_reclaim_mb": 144.30859375,
+    "rss_before_delete_mb": 549.6796875,
+    "sweep_read_duration_sec": 0.791335196,
+    "sweep_write_duration_sec": 0.713162646
+  }
+}

@@ -3,9 +3,9 @@ package backup
 
 // Point 是备份点。
 type Point struct {
-	LSN    int
-	Bytes  int64
-	Full   bool
+	LSN   int
+	Bytes int64
+	Full  bool
 }
 
 // Choose 选出增量备份的起点：最近一次全量之后的最新点。

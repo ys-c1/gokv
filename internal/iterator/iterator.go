@@ -12,7 +12,7 @@ type Item struct {
 
 // Source 是有序来源。
 type Source struct {
-	Name string
+	Name  string
 	Items []Item
 }
 

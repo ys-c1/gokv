@@ -1,0 +1,58 @@
+[long] 初始加载完成 耗时=1.241615049s RSS=388.4MB
+[long] t=   2.0s RSS= 600.5MB peak= 599.5MB window p99= 0.0174ms avg= 0.0011ms notFound=0
+[long] t=   4.0s RSS= 600.8MB peak= 599.9MB window p99= 0.0189ms avg= 0.0012ms notFound=0
+[long] t=   6.0s RSS= 600.9MB peak= 599.9MB window p99= 0.0164ms avg= 0.0012ms notFound=0
+[long] t=   8.0s RSS= 600.9MB peak= 599.9MB window p99= 0.0208ms avg= 0.0013ms notFound=0
+[long] t=  10.0s RSS= 587.0MB peak= 599.9MB window p99= 0.0184ms avg= 0.0012ms notFound=0
+[long] t=  12.0s RSS= 587.0MB peak= 599.9MB window p99= 0.0180ms avg= 0.0012ms notFound=0
+[long] t=  14.0s RSS= 579.6MB peak= 599.9MB window p99= 0.0168ms avg= 0.0011ms notFound=0
+[long] churn 周期完成：删除+重插 200000 键，当前 RSS=584.1MB peak=599.9MB
+[long] t=  16.0s RSS= 584.3MB peak= 599.9MB window p99= 0.0167ms avg= 0.0011ms notFound=0
+[long] t=  18.0s RSS= 586.6MB peak= 599.9MB window p99= 0.0135ms avg= 0.0011ms notFound=0
+[long] t=  20.0s RSS= 586.6MB peak= 599.9MB window p99= 0.0177ms avg= 0.0011ms notFound=0
+[long] t=  22.0s RSS= 586.6MB peak= 599.9MB window p99= 0.0159ms avg= 0.0011ms notFound=0
+[long] t=  24.0s RSS= 588.8MB peak= 599.9MB window p99= 0.0151ms avg= 0.0011ms notFound=0
+[long] t=  26.0s RSS= 589.2MB peak= 599.9MB window p99= 0.0153ms avg= 0.0010ms notFound=0
+[long] t=  28.0s RSS= 589.2MB peak= 599.9MB window p99= 0.0187ms avg= 0.0011ms notFound=0
+[long] t=  30.0s RSS= 593.9MB peak= 599.9MB window p99= 0.0166ms avg= 0.0011ms notFound=0
+[long] churn 周期完成：删除+重插 200000 键，当前 RSS=593.9MB peak=599.9MB
+[long] t=  32.0s RSS= 593.9MB peak= 599.9MB window p99= 0.0182ms avg= 0.0011ms notFound=0
+[long] t=  34.0s RSS= 583.1MB peak= 599.9MB window p99= 0.0158ms avg= 0.0011ms notFound=0
+[long] t=  36.0s RSS= 583.2MB peak= 599.9MB window p99= 0.0167ms avg= 0.0011ms notFound=0
+[long] t=  38.0s RSS= 585.0MB peak= 599.9MB window p99= 0.0183ms avg= 0.0011ms notFound=0
+[long] t=  40.0s RSS= 583.0MB peak= 599.9MB window p99= 0.0343ms avg= 0.0016ms notFound=0
+[long] t=  42.0s RSS= 584.9MB peak= 599.9MB window p99= 0.0154ms avg= 0.0011ms notFound=0
+[long] t=  44.0s RSS= 588.4MB peak= 599.9MB window p99= 0.0175ms avg= 0.0011ms notFound=0
+[long] t=  46.0s RSS= 589.4MB peak= 599.9MB window p99= 0.0173ms avg= 0.0011ms notFound=0
+[long] churn 周期完成：删除+重插 200000 键，当前 RSS=589.4MB peak=599.9MB
+[long] t=  48.0s RSS= 589.4MB peak= 599.9MB window p99= 0.0178ms avg= 0.0011ms notFound=0
+[long] t=  50.0s RSS= 591.1MB peak= 599.9MB window p99= 0.0190ms avg= 0.0012ms notFound=0
+[long] t=  52.0s RSS= 591.1MB peak= 599.9MB window p99= 0.0224ms avg= 0.0012ms notFound=0
+[long] t=  54.0s RSS= 550.9MB peak= 599.9MB window p99= 0.0151ms avg= 0.0010ms notFound=0
+[long] t=  56.0s RSS= 585.1MB peak= 599.9MB window p99= 0.0203ms avg= 0.0012ms notFound=0
+[long] t=  58.0s RSS= 586.1MB peak= 599.9MB window p99= 0.0207ms avg= 0.0012ms notFound=0
+[long] t=  60.0s RSS= 589.3MB peak= 599.9MB window p99= 0.0155ms avg= 0.0010ms notFound=0
+[long] t=  62.0s RSS= 589.4MB peak= 599.9MB window p99= 0.0178ms avg= 0.0011ms notFound=0
+[long] churn 周期完成：删除+重插 200000 键，当前 RSS=589.6MB peak=599.9MB
+[long] t=  64.0s RSS= 562.4MB peak= 599.9MB window p99= 0.0188ms avg= 0.0011ms notFound=0
+[long] t=  66.0s RSS= 581.5MB peak= 599.9MB window p99= 0.0176ms avg= 0.0011ms notFound=0
+[long] t=  68.1s RSS= 584.0MB peak= 599.9MB window p99= 0.0235ms avg= 0.0024ms notFound=0
+[long] t=  70.0s RSS= 585.2MB peak= 599.9MB window p99= 0.0210ms avg= 0.0012ms notFound=0
+[long] t=  72.1s RSS= 587.1MB peak= 599.9MB window p99= 0.0442ms avg= 0.0029ms notFound=0
+[long] t=  74.0s RSS= 587.1MB peak= 599.9MB window p99= 0.0183ms avg= 0.0011ms notFound=0
+[long] t=  76.0s RSS= 587.4MB peak= 599.9MB window p99= 0.0207ms avg= 0.0013ms notFound=0
+[long] t=  78.1s RSS= 587.4MB peak= 599.9MB window p99= 0.0279ms avg= 0.0021ms notFound=0
+[long] churn 周期完成：删除+重插 200000 键，当前 RSS=587.4MB peak=599.9MB
+[long] t=  80.0s RSS= 582.7MB peak= 599.9MB window p99= 0.0208ms avg= 0.0012ms notFound=0
+[long] t=  82.0s RSS= 584.8MB peak= 599.9MB window p99= 0.0299ms avg= 0.0015ms notFound=0
+[long] t=  84.0s RSS= 548.2MB peak= 599.9MB window p99= 0.0167ms avg= 0.0011ms notFound=0
+[long] t=  86.0s RSS= 585.1MB peak= 599.9MB window p99= 0.0183ms avg= 0.0012ms notFound=0
+[long] t=  88.0s RSS= 587.7MB peak= 599.9MB window p99= 0.0176ms avg= 0.0011ms notFound=0
+
+===== long-stability 验收门 =====
+[PASS][硬门] long_peak_rss_under_800mb          measured=599.8984     MB    threshold=peak RSS <= 800    采样 44 个；末采样 RSS=587.7MB；Go 内存限制=640MB
+[PASS][硬门] long_window_read_p99_under_3ms     measured=0.0442       ms    threshold=max window p99 <= 3.0 共 44 个窗口，最差窗口 p99=0.0442ms
+[PASS][硬门] long_rss_no_drift                  measured=-0.4694      %     threshold=后 1/3 RSS 中位数 / 前 1/3 <= 1.15 前段中位数=587.9MB，后段中位数=585.1MB；窗口内 NotFound 峰值=0（删除周期的正确语义）
+[PASS][硬门] long_duration_completed            measured=90.1525      s     threshold=>= 81s（90%）        实际 churn+采样时长=90.2s
+---- long-stability: 全部硬门通过 ----
+[long] 报告已写入 /home/ys/feedback/uidreczz28jocd7RQ11/reports/overwrite/long.json (pass=true)

@@ -3,8 +3,8 @@ package compress
 
 // Sample 是一次压缩采样。
 type Sample struct {
-	Raw   int64
-	After int64
+	Raw         int64
+	After       int64
 	Nanoseconds int64
 }
 

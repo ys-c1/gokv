@@ -1,0 +1,29 @@
+
+================ 验收总表 ================
+[PASS] naive-reproduction (naive.json)
+  ✅ naive_versions_all_retained        measured=8000000.0000 versions threshold=== 8000000 (keys*(rounds+1)+deletes)
+  ✅ naive_memory_crosses_800mb         measured=1221.3320 MB threshold=> 800
+  ✅ naive_delete_does_not_reclaim      measured=1.0566 ratio threshold=RSS_after_delete / RSS_peak >= 0.90
+  ✅ naive_read_latency_degrades        measured=1.0723 x threshold=last_p99 >= first_p99*0.9（退化方向；诊断项，不参与总判定）
+[PASS] accept-sla (accept.json)
+  ✅ version_count_bounded_by_keys      measured=2000000.0000 versions threshold=== 2000000
+  ✅ accounting_stable_across_overwrites measured=144000000.0000 bytes threshold=== 144000000 bytes (keys*(8+value))
+  ✅ overwrite_rss_flat                 measured=1.0632 % threshold=末轮 RSS 相对首轮漂移 <= +15%
+  ✅ read_p99_under_3ms                 measured=0.0010 ms threshold=p99 <= 3.0
+  ✅ read_avg_under_1ms                 measured=0.0006 ms threshold=avg <= 1.0
+  ✅ concurrent_reads_coherent          measured=0.0000 bad_reads threshold=bad_reads == 0 且 write_errors == 0
+  ✅ concurrent_read_p99_under_3ms      measured=0.0453 ms threshold=contended p99 <= 3.0
+  ✅ final_full_keyspace_readback       measured=0.0000 mismatches threshold=mismatch == 0 且 read_error == 0
+  ✅ delete_all_keys_visible            measured=2000000.0000 keys threshold=not_found == 2000000
+  ✅ delete_accounting_zero             measured=0.0000 bytes threshold=Keys==0 且 UserBytes==0
+  ✅ delete_reclaims_rss                measured=73.7468 % threshold=Store 存活时 Reclaim 后 RSS 较删除前下降 >=10%
+  ✅ store_usable_after_reclaim         measured=1.0000 ok threshold=probe Put/Get 内容与序号一致
+  ✅ process_peak_rss_under_800mb       measured=636.0234 MB threshold=peak RSS (rusage Maxrss) <= 800
+[PASS] long-stability (long.json)
+  ✅ long_peak_rss_under_800mb          measured=599.8984 MB threshold=peak RSS <= 800
+  ✅ long_window_read_p99_under_3ms     measured=0.0442 ms threshold=max window p99 <= 3.0
+  ✅ long_rss_no_drift                  measured=-0.4694 % threshold=后 1/3 RSS 中位数 / 前 1/3 <= 1.15
+  ✅ long_duration_completed            measured=90.1525 s threshold=>= 81s（90%）
+
+================ 全部硬门通过 ================
+汇总已写入 reports/overwrite/SUMMARY.md

@@ -1,0 +1,36 @@
+[accept] 加载 2000000 键 耗时=1.374897067s RSS=379.8MB peak=422.0MB stats={Keys:2000000 UserBytes:144000000 VersionsRetained:2000000 Shards:64}
+[accept] 覆盖轮  1/12 耗时=865.555231ms RSS=578.6MB peak=577.4MB
+[accept] 覆盖轮  2/12 耗时=829.175086ms RSS=579.4MB peak=578.2MB
+[accept] 覆盖轮  3/12 耗时=811.416447ms RSS=580.2MB peak=579.4MB
+[accept] 覆盖轮  4/12 耗时=811.749607ms RSS=583.6MB peak=582.7MB
+[accept] 覆盖轮  5/12 耗时=809.442573ms RSS=583.6MB peak=582.7MB
+[accept] 覆盖轮  6/12 耗时=755.143625ms RSS=583.7MB peak=582.7MB
+[accept] 覆盖轮  7/12 耗时=733.979638ms RSS=583.7MB peak=582.7MB
+[accept] 覆盖轮  8/12 耗时=730.478782ms RSS=583.7MB peak=582.9MB
+[accept] 覆盖轮  9/12 耗时=705.199497ms RSS=583.8MB peak=583.0MB
+[accept] 覆盖轮 10/12 耗时=760.357018ms RSS=583.9MB peak=583.1MB
+[accept] 覆盖轮 11/12 耗时=730.483822ms RSS=584.8MB peak=584.0MB
+[accept] 覆盖轮 12/12 耗时=799.872497ms RSS=584.8MB peak=584.0MB
+[accept] 稳态读 N=1000000 avg=0.0006ms p50=0.0006 p95=0.0008 p99=0.0010 p999=0.0095 max=0.3963ms
+[accept] 并发锤 10s: writes=18506481 errors=0 reads=62874684 bad=0 read_p99=0.0453ms
+[accept] 最终收敛 sweep: 写=713.162646ms 读回=791.335196ms mismatch=0 readErr=0
+[accept] 删除全部键 耗时=583.636189ms notFound=2000000 otherErr=0 stats={Keys:0 UserBytes:0 VersionsRetained:0 Shards:64}
+[accept] Reclaim(Store 存活): HeapAlloc 111.4MB->106.9MB RSS 589.8MB->144.3MB
+[accept] 回收后可用性探针: ok=true seq=46516482
+
+===== accept-sla 验收门 =====
+[PASS][诊断] version_count_bounded_by_keys      measured=2000000.0000 versions threshold=== 2000000         keys=2000000 retained=2000000 rounds=12
+[PASS][诊断] accounting_stable_across_overwrites measured=144000000.0000 bytes threshold=== 144000000 bytes (keys*(8+value)) UserBytes=144000000（首轮口径），12 轮覆盖后不变
+[PASS][诊断] overwrite_rss_flat                 measured=1.0632       %     threshold=末轮 RSS 相对首轮漂移 <= +15% 首轮后 RSS=578.6MB，末轮后 RSS=584.8MB，轮次峰值=584.8MB
+[PASS][硬门] read_p99_under_3ms                 measured=0.0010       ms    threshold=p99 <= 3.0         avg=0.0006 p50=0.0006 p95=0.0008 p999=0.0095 max=0.3963 samples=1000000
+[PASS][硬门] read_avg_under_1ms                 measured=0.0006       ms    threshold=avg <= 1.0         p99=0.0010ms（门槛 3ms）
+[PASS][硬门] concurrent_reads_coherent          measured=0.0000       bad_reads threshold=bad_reads == 0 且 write_errors == 0 writes=18506481 write_errors=0 reads=62874684 read_errors=0
+[PASS][硬门] concurrent_read_p99_under_3ms      measured=0.0453       ms    threshold=contended p99 <= 3.0 avg=0.0024 p95=0.0019 p999=0.1896 max=21.5750 reservoir_samples=1920000（总读 62874684）
+[PASS][硬门] final_full_keyspace_readback       measured=0.0000       mismatches threshold=mismatch == 0 且 read_error == 0 keys=2000000 回读耗时=791.335196ms 样例=[]
+[PASS][硬门] delete_all_keys_visible            measured=2000000.0000 keys  threshold=not_found == 2000000 notFound=2000000 otherError=0 删除耗时=583.636189ms
+[PASS][硬门] delete_accounting_zero             measured=0.0000       bytes threshold=Keys==0 且 UserBytes==0 stats={Keys:0 UserBytes:0 VersionsRetained:0 Shards:64}
+[PASS][硬门] delete_reclaims_rss                measured=73.7468      %     threshold=Store 存活时 Reclaim 后 RSS 较删除前下降 >=10% 删除前 RSS=549.7MB；Store 存活回收后 RSS=144.3MB（GC 前 589.8MB），HeapAlloc 111.4->106.9MB；分片空桶仍保留
+[PASS][硬门] store_usable_after_reclaim         measured=1.0000       ok    threshold=probe Put/Get 内容与序号一致 对回收后的 Store 写入探针键并逐字节读回，随后删除探针
+[PASS][硬门] process_peak_rss_under_800mb       measured=636.0234     MB    threshold=peak RSS (rusage Maxrss) <= 800 当前 RSS=144.3MB；加载后=379.8MB 覆盖后=478.1MB；Go 内存限制=640MB
+---- accept-sla: 全部硬门通过 ----
+[accept] 报告已写入 /home/ys/feedback/uidreczz28jocd7RQ11/reports/overwrite/accept.json (pass=true)

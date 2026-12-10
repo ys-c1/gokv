@@ -12,9 +12,9 @@ type FileMeta struct {
 
 // Version 是当前文件集合。
 type Version struct {
-	files  []FileMeta
-	seq    int
-	edits  int
+	files []FileMeta
+	seq   int
+	edits int
 }
 
 // New 建版本。

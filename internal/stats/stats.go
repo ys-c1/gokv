@@ -5,15 +5,15 @@ import "sync/atomic"
 
 // Stats 是计数器集合。
 type Stats struct {
-	UserBytes int64
-	ReadBytes int64
+	UserBytes  int64
+	ReadBytes  int64
 	WriteBytes int64
-	Reads     int64
-	Writes    int64
+	Reads      int64
+	Writes     int64
 }
 
 // AddUser 记用户写入字节；AddDisk 记磁盘读写字节。
-func (s *Stats) AddUser(n int64)  { atomic.AddInt64(&s.UserBytes, n) }
+func (s *Stats) AddUser(n int64)      { atomic.AddInt64(&s.UserBytes, n) }
 func (s *Stats) AddDiskWrite(n int64) { atomic.AddInt64(&s.WriteBytes, n) }
 func (s *Stats) AddDiskRead(n int64)  { atomic.AddInt64(&s.ReadBytes, n) }
 func (s *Stats) AddOp(read bool) {

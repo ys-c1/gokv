@@ -1,0 +1,11 @@
+# 本地构建产物
+/bin/
+*.test
+*.out
+
+# 验收临时运行目录
+.verify-run/
+.verify-bin/
+
+# 编辑器/系统
+.DS_Store

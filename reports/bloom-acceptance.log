@@ -1,0 +1,14 @@
+== Bloom 过滤器验收开始（mode=quick）==
+
+[PASS] fpr_after_fix_le_1pct                      value=0.00513 ratio
+[PASS] memory_le_64mib                            value=58.274 MiB
+[PASS] filter_query_p99_le_4ms                    value=8.9e-05 ms
+[PASS] concurrent_read_consistent                 value=0 bad
+[PASS] soak_near_capacity_no_degrade              value=0.00534375 ratio
+[PASS] fixed_path_blocks_per_hit_le_1_05          value=1 blocks/hit
+[PASS] read_amplification_removed_ge_2_5x         value=3.17067 x
+[PASS] diagnosis_legacy_fpr_reproduced            value=0.08511 ratio
+[PASS] diagnosis_legacy_three_blocks_reproduced   value=2.99914 blocks/hit
+[PASS] budget_rejection_is_hard                   value=1 bool
+
+全部 10 条门槛通过 ✅  报告：reports/bloom-summary.json / reports/bloom-report.md（耗时 6.8s）

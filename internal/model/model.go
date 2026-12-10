@@ -8,6 +8,7 @@ var (
 	ErrNotFound  = errors.New("键不存在")
 	ErrCorrupt   = errors.New("数据损坏")
 	ErrFull      = errors.New("容量已满")
+	ErrClosed    = errors.New("存储已关闭")
 )
 
 // Entry 是一条键值记录，Deleted 表示墓碑。

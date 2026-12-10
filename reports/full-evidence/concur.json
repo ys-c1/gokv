@@ -1,0 +1,48 @@
+{
+  "kind": "concur",
+  "dir": "/var/tmp/gokv-p95-concur",
+  "duration_ms": 30000,
+  "writers": 8,
+  "readers": 16,
+  "keys": 200,
+  "write_ops": 22245,
+  "read_ops": 20108092,
+  "good_reads": 20108092,
+  "bad_values": 0,
+  "not_found": 0,
+  "unexpected_errors": 0,
+  "write_errors": 0,
+  "restart_mismatches": 0,
+  "read_latency": {
+    "p50_ns": 345,
+    "p90_ns": 547,
+    "p99_ns": 1129,
+    "p999_ns": 6628052,
+    "max_ns": 129473075
+  },
+  "rss_peak_kb": 390620,
+  "io": {
+    "after_reopen": {
+      "reads": 4,
+      "read_bytes": 15937,
+      "writes": 0,
+      "write_bytes": 0,
+      "cache_hits": 199,
+      "cache_misses": 1,
+      "bloom_skips": 0,
+      "gets": 200,
+      "put_ops": 0
+    },
+    "before_close": {
+      "reads": 0,
+      "read_bytes": 0,
+      "writes": 0,
+      "write_bytes": 0,
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "bloom_skips": 0,
+      "gets": 20108092,
+      "put_ops": 22445
+    }
+  }
+}

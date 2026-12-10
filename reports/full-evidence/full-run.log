@@ -1,0 +1,124 @@
+== [1/7] 静态检查与既有+新增全部测试 ==
+ok  	gokv	0.003s
+?   	gokv/cmd/gokv	[no test files]
+?   	gokv/cmd/kvbench	[no test files]
+ok  	gokv/internal/bloom	0.002s
+ok  	gokv/internal/compact	0.003s
+ok  	gokv/internal/engine	2.115s
+?   	gokv/internal/iocount	[no test files]
+ok  	gokv/internal/memtable	0.002s
+?   	gokv/internal/model	[no test files]
+ok  	gokv/internal/sstable	0.003s
+ok  	gokv/internal/table	0.004s
+ok  	gokv/internal/wal	0.003s
+== [2/7] 构建 kvbench ==
+== [3/7] 构造确定性数据集（keys=3000000 vallen=128） ==
+[build] keys=3000000 vallen=128 elapsed=2.71s sst_files=7 sst_bytes=442.1MB
+== [4/7] 重启前读阶段（独立进程，同一查询批次 seed=28795） ==
+[read:pre] q=300000 warm=30000 elapsed=3.74s qps=80182 p99=0.064ms p999=0.277ms max=7.073ms
+[read:pre] disk_reads=191165 (0.6372/query) read_bytes=3013.21MB cache hit/miss=89355/191165 bloom_skips=989456
+[read:pre] rss peak=329192KB hwm=329208KB (limit 409600KB) found=270118 notfound=29882 bad=0 otherErr=0
+  win#00 q=30000 p99=  0.188ms diskReads=18987 reads/q=0.633
+  win#01 q=30000 p99=  0.049ms diskReads=19108 reads/q=0.637
+  win#02 q=30000 p99=  0.052ms diskReads=19113 reads/q=0.637
+  win#03 q=30000 p99=  0.042ms diskReads=19099 reads/q=0.637
+  win#04 q=30000 p99=  0.034ms diskReads=19264 reads/q=0.642
+  win#05 q=30000 p99=  0.042ms diskReads=18934 reads/q=0.631
+  win#06 q=30000 p99=  0.047ms diskReads=19137 reads/q=0.638
+  win#07 q=30000 p99=  0.042ms diskReads=19274 reads/q=0.642
+  win#08 q=30000 p99=  0.040ms diskReads=19095 reads/q=0.636
+  win#09 q=30000 p99=  0.032ms diskReads=19154 reads/q=0.638
+== [5/7] 重启后读阶段（新进程重新打开同一数据集） ==
+[read:post] q=300000 warm=30000 elapsed=3.11s qps=96523 p99=0.041ms p999=0.158ms max=5.081ms
+[read:post] disk_reads=191165 (0.6372/query) read_bytes=3013.21MB cache hit/miss=89355/191165 bloom_skips=989456
+[read:post] rss peak=335240KB hwm=335248KB (limit 409600KB) found=270118 notfound=29882 bad=0 otherErr=0
+  win#00 q=30000 p99=  0.083ms diskReads=18987 reads/q=0.633
+  win#01 q=30000 p99=  0.043ms diskReads=19108 reads/q=0.637
+  win#02 q=30000 p99=  0.048ms diskReads=19113 reads/q=0.637
+  win#03 q=30000 p99=  0.046ms diskReads=19099 reads/q=0.637
+  win#04 q=30000 p99=  0.035ms diskReads=19264 reads/q=0.642
+  win#05 q=30000 p99=  0.038ms diskReads=18934 reads/q=0.631
+  win#06 q=30000 p99=  0.025ms diskReads=19137 reads/q=0.638
+  win#07 q=30000 p99=  0.026ms diskReads=19274 reads/q=0.642
+  win#08 q=30000 p99=  0.028ms diskReads=19095 reads/q=0.636
+  win#09 q=30000 p99=  0.037ms diskReads=19154 reads/q=0.638
+== [6/7] 并发读写一致性 + 关闭重开逐键核对（30s） ==
+[concur] 30s writers=8 readers=16 writeOps=22245 readOps=20108092 good=20108092 bad=0 notfound=0 unexpErr=0 writeErr=0 restartMismatch=0 p99=0.001ms rssHWM=389656KB
+== [7/7] 180s 长跑窗口曲线（验证无随时间退化） ==
+[long] win#00 t=    10s q= 1199115 qps=  119911 p99=  0.027ms reads/q=0.6381 bad=0 other=0
+[long] win#01 t=    20s q= 1128625 qps=  112862 p99=  0.031ms reads/q=0.6366 bad=0 other=0
+[long] win#02 t=    30s q= 1076631 qps=  107663 p99=  0.031ms reads/q=0.6370 bad=0 other=0
+[long] win#03 t=    40s q= 1356700 qps=  135670 p99=  0.020ms reads/q=0.6377 bad=0 other=0
+[long] win#04 t=    51s q= 1388626 qps=  138863 p99=  0.019ms reads/q=0.6370 bad=0 other=0
+[long] win#05 t=    61s q= 1398419 qps=  139842 p99=  0.018ms reads/q=0.6366 bad=0 other=0
+[long] win#06 t=    71s q= 1401564 qps=  140156 p99=  0.019ms reads/q=0.6374 bad=0 other=0
+[long] win#07 t=    81s q= 1344479 qps=  134448 p99=  0.022ms reads/q=0.6381 bad=0 other=0
+[long] win#08 t=    91s q= 1291746 qps=  129175 p99=  0.024ms reads/q=0.6371 bad=0 other=0
+[long] win#09 t=   101s q= 1415035 qps=  141502 p99=  0.018ms reads/q=0.6372 bad=0 other=0
+[long] win#10 t=   111s q= 1390485 qps=  139048 p99=  0.020ms reads/q=0.6367 bad=0 other=0
+[long] win#11 t=   121s q= 1426767 qps=  142677 p99=  0.018ms reads/q=0.6367 bad=0 other=0
+[long] win#12 t=   131s q= 1281927 qps=  128193 p99=  0.024ms reads/q=0.6373 bad=0 other=0
+[long] win#13 t=   141s q=  987352 qps=   98735 p99=  0.035ms reads/q=0.6374 bad=0 other=0
+[long] win#14 t=   152s q= 1194045 qps=  119404 p99=  0.026ms reads/q=0.6363 bad=0 other=0
+[long] win#15 t=   162s q= 1428160 qps=  142816 p99=  0.018ms reads/q=0.6370 bad=0 other=0
+[long] win#16 t=   172s q= 1388279 qps=  138828 p99=  0.019ms reads/q=0.6368 bad=0 other=0
+[long] win#17 t=   180s q= 1027614 qps=  124953 p99=  0.024ms reads/q=0.6375 bad=0 other=0
+[long] totalQ=23125569 totalReads=14734173 trend=0.999 maxWindowP99=0.035ms rssHWM=369916KB pass=true
+== 汇总判定与对照表 ==
+# gokv 28795 重启前后读放大对照报告
+
+生成口径：同一确定性查询批次（seed=28795，300000 查询 + 30000 预热），pre/post 为两个独立进程先后打开同一数据集；磁盘读次数为引擎在 SST 文件上发出的 pread/read 系统调用计数（块缓存命中不计）。
+
+## 一、硬门槛判定
+
+| 门槛 | 结果 | 实测 | 阈值 | 说明 |
+|---|---|---|---|---|
+| 重启前后磁盘读次数差异 ≤20%（每查询口径） | ✅ PASS | 1.000 | 1.2 | pre=0.6372 reads/query(191165 reads/300000 q) post=0.6372(191165/300000) ratio=1.000 |
+| 重启前后磁盘读速率差异 ≤20%（次/秒口径） | ❌ FAIL | 1.204 | 1.2 | pre=51093 reads/s post=61506 reads/s ratio=1.204 |
+| 重启后读 p99 ≤ 4ms | ✅ PASS | 0.041 | 4 ms | post p50=0.009ms p99=0.041ms p999=0.158ms max=5.081ms；pre p99=0.064ms |
+| 重启后常驻内存峰值 ≤ 400MB | ✅ PASS | 327.391 | 400 MB | VmHWM=335248KB (327.4MB) 采样峰值=335240KB；Go 软上限 384MB |
+| 读批次值校验全部一致（无错值/非预期错误） | ✅ PASS | 0.000 | 0 | pre bad=0 otherErr=0；post bad=0 otherErr=0；post found=270118 notfound=29882 |
+| 重启后时间窗口无持续退化（末窗/首窗 ≤1.3） | ✅ PASS | 1.009 | 1.3 | 首窗 0.6329 reads/q，末窗 0.6385 reads/q，趋势比 1.009（窗口数 10） |
+| 并发读写无错值、无错误、重启后逐键一致 | ✅ PASS | 0.000 | 0 | writeOps=22245 readOps=20108092 good=20108092 bad=0 unexpErr=0 writeErr=0 restartMismatch=0 p99=0.001ms |
+
+## 二、重启前后同一批查询磁盘读次数对照表
+
+| 阶段 | 查询数 | 磁盘读次数 | 读次数/查询 | 读速率(次/s) | p50(ms) | p99(ms) | p999(ms) | RSS HWM(MB) |
+|---|---|---|---|---|---|---|---|---|
+| 重启前 pre | 300000 | 191165 | 0.6372 | 51093 | 0.010 | 0.064 | 0.277 | 321.5 |
+| 重启后 post | 300000 | 191165 | 0.6372 | 61506 | 0.009 | 0.041 | 0.158 | 327.4 |
+
+**每查询磁盘读倍数 post/pre = 1.000（要求 ≤ 1.20）。**
+
+## 三、重启后分窗口曲线（验证“前 2 分钟正常随后变差”不再出现）
+
+| 窗口 | 查询数 | p99(ms) | 磁盘读次数 | 读/查询 |
+|---|---|---|---|---|
+| 0 | 30000 | 0.083 | 18987 | 0.6329 |
+| 1 | 30000 | 0.043 | 19108 | 0.6369 |
+| 2 | 30000 | 0.048 | 19113 | 0.6371 |
+| 3 | 30000 | 0.046 | 19099 | 0.6366 |
+| 4 | 30000 | 0.035 | 19264 | 0.6421 |
+| 5 | 30000 | 0.038 | 18934 | 0.6311 |
+| 6 | 30000 | 0.025 | 19137 | 0.6379 |
+| 7 | 30000 | 0.026 | 19274 | 0.6425 |
+| 8 | 30000 | 0.028 | 19095 | 0.6365 |
+| 9 | 30000 | 0.037 | 19154 | 0.6385 |
+
+## 四、并发读写一致性
+
+- 持续 30 s：8 写 goroutine / 16 读 goroutine / 200 键；写成功 22245 次，读 20108092 次（合法校验通过 20108092）。
+- 错值样本：0；非预期错误：0；写错误：0；关闭重开后逐键不一致：0。
+- 并发读 p99 = 0.001 ms；RSS 峰值 390620 KB。
+
+## 五、复跑方式
+
+```bash
+bash scripts/verify_p95.sh quick   # 快速验收（约 1 分钟）
+bash scripts/verify_p95.sh full    # 更大数据集与更长并发/长跑
+```
+
+原始指标见 `reports/pre.json`、`reports/post.json`、`reports/concur.json`、`reports/p95-summary.json`。
+
+结论: 未全部达标 ❌
+kvbench 失败: 验收门槛未全部通过

@@ -1,0 +1,227 @@
+{
+  "kind": "read-phase",
+  "phase": "pre",
+  "dir": "/var/tmp/gokv-p95",
+  "seed": 28795,
+  "keys": 3000000,
+  "value_len": 128,
+  "warmup": 30000,
+  "queries": 300000,
+  "cache_mb": 128,
+  "mem_mb": 32,
+  "elapsed_ms": 4210.845,
+  "qps": 71244.60748764424,
+  "latency": {
+    "p50_ns": 8070,
+    "p90_ns": 12955,
+    "p99_ns": 197839,
+    "p999_ns": 534511,
+    "max_ns": 12163213
+  },
+  "windows": [
+    {
+      "index": 0,
+      "queries": 30000,
+      "elapsed_ms": 1214.361,
+      "p99_ns": 385031,
+      "disk_reads": 18987,
+      "disk_read_bytes": 0,
+      "cache_hits": 9092,
+      "cache_misses": 18987,
+      "bloom_skips": 99596,
+      "not_found": 0,
+      "bad_values": 0,
+      "disk_reads_per_query": 0.6329
+    },
+    {
+      "index": 1,
+      "queries": 30000,
+      "elapsed_ms": 960.504,
+      "p99_ns": 405247,
+      "disk_reads": 19108,
+      "disk_read_bytes": 0,
+      "cache_hits": 18007,
+      "cache_misses": 38095,
+      "bloom_skips": 198277,
+      "not_found": 0,
+      "bad_values": 0,
+      "disk_reads_per_query": 0.6369333333333334
+    },
+    {
+      "index": 2,
+      "queries": 30000,
+      "elapsed_ms": 269.18,
+      "p99_ns": 25559,
+      "disk_reads": 19113,
+      "disk_read_bytes": 0,
+      "cache_hits": 26946,
+      "cache_misses": 57208,
+      "bloom_skips": 297270,
+      "not_found": 0,
+      "bad_values": 0,
+      "disk_reads_per_query": 0.6371
+    },
+    {
+      "index": 3,
+      "queries": 30000,
+      "elapsed_ms": 261.234,
+      "p99_ns": 23553,
+      "disk_reads": 19099,
+      "disk_read_bytes": 0,
+      "cache_hits": 35923,
+      "cache_misses": 76307,
+      "bloom_skips": 395806,
+      "not_found": 0,
+      "bad_values": 0,
+      "disk_reads_per_query": 0.6366333333333334
+    },
+    {
+      "index": 4,
+      "queries": 30000,
+      "elapsed_ms": 260.93,
+      "p99_ns": 21727,
+      "disk_reads": 19264,
+      "disk_read_bytes": 0,
+      "cache_hits": 44736,
+      "cache_misses": 95571,
+      "bloom_skips": 494780,
+      "not_found": 0,
+      "bad_values": 0,
+      "disk_reads_per_query": 0.6421333333333333
+    },
+    {
+      "index": 5,
+      "queries": 30000,
+      "elapsed_ms": 319.848,
+      "p99_ns": 26504,
+      "disk_reads": 18934,
+      "disk_read_bytes": 0,
+      "cache_hits": 53771,
+      "cache_misses": 114505,
+      "bloom_skips": 593920,
+      "not_found": 0,
+      "bad_values": 0,
+      "disk_reads_per_query": 0.6311333333333333
+    },
+    {
+      "index": 6,
+      "queries": 30000,
+      "elapsed_ms": 242.388,
+      "p99_ns": 20595,
+      "disk_reads": 19137,
+      "disk_read_bytes": 0,
+      "cache_hits": 62737,
+      "cache_misses": 133642,
+      "bloom_skips": 693029,
+      "not_found": 0,
+      "bad_values": 0,
+      "disk_reads_per_query": 0.6379
+    },
+    {
+      "index": 7,
+      "queries": 30000,
+      "elapsed_ms": 224.562,
+      "p99_ns": 17955,
+      "disk_reads": 19274,
+      "disk_read_bytes": 0,
+      "cache_hits": 71555,
+      "cache_misses": 152916,
+      "bloom_skips": 791934,
+      "not_found": 0,
+      "bad_values": 0,
+      "disk_reads_per_query": 0.6424666666666666
+    },
+    {
+      "index": 8,
+      "queries": 30000,
+      "elapsed_ms": 233.657,
+      "p99_ns": 19886,
+      "disk_reads": 19095,
+      "disk_read_bytes": 0,
+      "cache_hits": 80490,
+      "cache_misses": 172011,
+      "bloom_skips": 891001,
+      "not_found": 0,
+      "bad_values": 0,
+      "disk_reads_per_query": 0.6365
+    },
+    {
+      "index": 9,
+      "queries": 30000,
+      "elapsed_ms": 224.17,
+      "p99_ns": 19557,
+      "disk_reads": 19154,
+      "disk_read_bytes": 0,
+      "cache_hits": 89355,
+      "cache_misses": 191165,
+      "bloom_skips": 989456,
+      "not_found": 0,
+      "bad_values": 0,
+      "disk_reads_per_query": 0.6384666666666666
+    }
+  ],
+  "io": {
+    "reads": 191165,
+    "read_bytes": 3159575120,
+    "writes": 0,
+    "write_bytes": 0,
+    "cache_hits": 89355,
+    "cache_misses": 191165,
+    "bloom_skips": 989456,
+    "gets": 300000,
+    "put_ops": 0
+  },
+  "cache": {
+    "entries": 8124,
+    "used_bytes": 134203704,
+    "budget_bytes": 134217728
+  },
+  "levels": [
+    {
+      "level": 0,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "level": 1,
+      "files": 7,
+      "bytes": 463595072
+    },
+    {
+      "level": 2,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "level": 3,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "level": 4,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "level": 5,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "level": 6,
+      "files": 0,
+      "bytes": 0
+    }
+  ],
+  "rss_peak_kb": 328528,
+  "rss_hwm_kb": 328548,
+  "proc_io": {
+    "syscr": 0,
+    "read_bytes": 0,
+    "rchar": 0
+  },
+  "found": 270118,
+  "not_found": 29882,
+  "bad_values": 0,
+  "other_errors": 0
+}

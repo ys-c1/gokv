@@ -9,8 +9,17 @@ import (
 )
 
 func main() {
+	if len(os.Args) >= 2 && os.Args[1] == "snapshot" {
+		runSnapshotDemo()
+		return
+	}
+	runLegacyDemo()
+}
+
+// runLegacyDemo 是仓库最初的 memtable + WAL 最小演示，行为保持不变。
+func runLegacyDemo() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: gokv demo")
+		fmt.Fprintln(os.Stderr, "usage: gokv demo|snapshot")
 		os.Exit(2)
 	}
 	m := memtable.New(1 << 20)

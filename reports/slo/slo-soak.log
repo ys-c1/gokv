@@ -1,0 +1,94 @@
+{
+  "scenario": "soak",
+  "uid": "reczz28juCBMr7hy",
+  "started_at": "2026-12-11T05:36:20+08:00",
+  "host": {
+    "go_version": "go1.26.8",
+    "cpus": 16,
+    "mem_total_mb": 7837,
+    "mem_available_mb": 4105
+  },
+  "duration_sec": 30.000074495,
+  "keys": 200000,
+  "value_bytes": 64,
+  "readers": 8,
+  "writers": 2,
+  "seeded": true,
+  "reads": 1566798,
+  "read_errors": 0,
+  "value_errors": 0,
+  "write_ops": 580550,
+  "p50_ms": 0.094,
+  "p99_ms": 0.866,
+  "p999_ms": 1.445,
+  "max_ms": 4.344712,
+  "switch_per_sec": 0.2666660044905332,
+  "switches": 8,
+  "decisions": 24,
+  "depth": 8,
+  "max_occupied_level": 7,
+  "levels": [
+    {
+      "level": 0,
+      "files": 2,
+      "bytes": 663186
+    },
+    {
+      "level": 1,
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "level": 2,
+      "files": 1,
+      "bytes": 3030173
+    },
+    {
+      "level": 3,
+      "files": 3,
+      "bytes": 17467147
+    },
+    {
+      "level": 4,
+      "files": 2,
+      "bytes": 2578571
+    },
+    {
+      "level": 5,
+      "files": 2,
+      "bytes": 2578571
+    },
+    {
+      "level": 6,
+      "files": 2,
+      "bytes": 2578571
+    },
+    {
+      "level": 7,
+      "files": 2,
+      "bytes": 2578838
+    }
+  ],
+  "resident_mb": 101.6640625,
+  "resident_peak_mb": 128.6171875,
+  "heap_inuse_mb": 70.5703125,
+  "cache_mb": 29.267207145690918,
+  "memtable_mb": 0,
+  "compact_mb": 250.94965362548828,
+  "reopen_ok": true,
+  "reopen_checked": 200000,
+  "reopen_bad": 0,
+  "first_window_p99_ms": 0.885,
+  "last_window_p99_ms": 0.855,
+  "first_window_switch_per_sec": 0.26666600451719974,
+  "last_window_switch_per_sec": 0.26666600451719974,
+  "checks": {
+    "P99": true,
+    "Switches": true,
+    "Memory": true,
+    "Values": true,
+    "NoDegrade": true
+  },
+  "pass": true
+}
+PASS [soak]: p99=0.866ms (≤12) switch=0.27/s (≤3) peakRSS=128.6MB (≤300) values=0 reopen=true

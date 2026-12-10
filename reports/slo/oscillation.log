@@ -1,0 +1,21 @@
+{
+  "scenario": "selector-oscillation-40hz",
+  "uid": "reczz28juCBMr7hy",
+  "started_at": "2026-12-11T05:34:54+08:00",
+  "cadence_hz": 40,
+  "duration_sec": 5,
+  "ticks": 200,
+  "naive_switches": 199,
+  "naive_switch_per_sec": 39.8,
+  "stable_switches": 0,
+  "stable_decisions": 200,
+  "stable_switch_per_sec": 0,
+  "stable_gap_ms": 500,
+  "stable_margin": 1.25,
+  "checks": {
+    "naive_reproduces_ge_30ps": true,
+    "stable_under_3ps": true
+  },
+  "pass": true
+}
+PASS: 朴素切换 39.8/s 复现事故；稳定选择器 0.00/s（阈值 ≤3/s）

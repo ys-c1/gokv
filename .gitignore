@@ -1,0 +1,13 @@
+# 本地构建产物
+/bin/
+*.test
+*.out
+
+# SLO 验收运行目录（数据目录，不含证据；证据在 reports/ 与 artifacts/）
+.slo-run/
+.slo-run-*/
+.verify-run/
+.verify-bin/
+
+# 编辑器/系统
+.DS_Store

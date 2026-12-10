@@ -1,4 +1,9 @@
 // Package pool 复用缓冲区并限制总占用。
+//
+// 本包是单 goroutine 的骨架实现：free 满时 Put 丢弃多出的块，Get 到
+// max 即返回 ErrFull，且 Put 不校验块所有权。并发读写路径请用
+// internal/bufpool——它按字节预算管理、复用空闲块、在容量上限处等待
+// 而不是失败，常驻内存会随空闲回落。
 package pool
 
 import "gokv/internal/model"

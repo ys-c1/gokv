@@ -78,3 +78,32 @@ func (t *Table) Scan(lo, hi string) []model.Entry {
 // Len 返回键数；Bytes 返回占用字节。
 func (t *Table) Len() int   { return len(t.data) }
 func (t *Table) Bytes() int { return t.bytes }
+
+// Snapshot 返回当前表的完整有序快照：存活键带值，被删除键以墓碑返回。
+// 供 flush 生成 SSTable 使用；返回的 Value 是副本，调用方可安全持有。
+func (t *Table) Snapshot() []model.Entry {
+	keys := make([]string, 0, len(t.data)+len(t.dead))
+	seen := make(map[string]struct{}, len(t.data)+len(t.dead))
+	for k := range t.data {
+		keys = append(keys, k)
+		seen[k] = struct{}{}
+	}
+	for k := range t.dead {
+		if _, ok := seen[k]; !ok {
+			keys = append(keys, k)
+		}
+	}
+	sort.Strings(keys)
+	out := make([]model.Entry, 0, len(keys))
+	for _, k := range keys {
+		if v, ok := t.data[k]; ok {
+			out = append(out, model.Entry{Key: k, Value: append([]byte(nil), v...)})
+		} else {
+			out = append(out, model.Entry{Key: k, Deleted: true})
+		}
+	}
+	return out
+}
+
+// Tombstones 返回墓碑键数量。
+func (t *Table) Tombstones() int { return len(t.dead) }

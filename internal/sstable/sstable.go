@@ -116,3 +116,12 @@ func (r *Reader) Get(key string) ([]byte, error) {
 
 // Len 返回条数。
 func (r *Reader) Len() int { return len(r.keys) }
+
+// Entries 返回全部有序条目（值为副本），供多路归并等整表读取场景使用。
+func (r *Reader) Entries() []model.Entry {
+	out := make([]model.Entry, len(r.keys))
+	for i, k := range r.keys {
+		out[i] = model.Entry{Key: k, Value: append([]byte(nil), r.vals[i]...)}
+	}
+	return out
+}

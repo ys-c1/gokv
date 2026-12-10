@@ -1,0 +1,8 @@
+[PASS] block-length-boundaries (51ms) — 17 个边界长度 x 4 块，快速/逐字节/流式三路径全部逐字节一致（含 0 长度）
+[PASS] incident-four-blocks-recovery (3ms) — 事故对照旧实现 3/4 不一致已复现；单块损坏后 Restore 4/4 与原始一致、CRC 全对（每块 256KiB）
+[PASS] rebuild-time-le-10s (435ms) — 每块 64MiB x 4 块（约 256MiB 读写），重建 435.077673ms，吞吐 588MiB/s，CRC=true；门禁 ≤10s（事故基线 90s）
+[PASS] rebuild-memory-le-128mb — 每块 128MiB x 4 块流式重建（分块 64KiB，工作缓冲 O(chunk)），进程峰值 RSS=25.8MiB；门禁 ≤128MiB
+[PASS] concurrent-rebuild-counts (1ms) — 提交 1040（合法 1024/非法 16），计数 Started=1040 Succeeded=1024 Failed=16 InFlight=0；结果校验通过合法 1024/1024、非法报错 16/16
+报告已写入 reports/rebuild/accept.json
+进程峰值 RSS=25.8MiB（门禁 128MiB）
+结论：全部门禁通过 ✅

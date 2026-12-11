@@ -1,0 +1,5 @@
+# 验收产物与临时二进制
+artifacts/
+reports/
+gokv
+blockcheckverify
